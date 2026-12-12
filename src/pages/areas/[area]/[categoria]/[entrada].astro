@@ -1,0 +1,313 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import DocLayout from '../../../../layouts/DocLayout.astro';
+import MigasPan from '../../../../components/MigasPan.astro';
+import {
+  getEntradas,
+  metadatosDe,
+  minutosDeLectura,
+  formatearFecha,
+  urlDeArea,
+  urlDeCategoria,
+  urlDeEntrada,
+} from '../../../../lib/contenido';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('entradas');
+  return entradas.map((entrada) => ({
+    params: {
+      area: entrada.data.area,
+      categoria: entrada.data.categoria,
+      entrada: entrada.id,
+    },
+    props: { entrada },
+  }));
+}
+
+interface Props {
+  entrada: CollectionEntry<'entradas'>;
+}
+
+const { entrada } = Astro.props;
+const { Content, headings } = await render(entrada);
+const { area, categoria } = metadatosDe(entrada);
+const minutos = minutosDeLectura(entrada.body ?? '');
+
+// Entradas anterior / siguiente dentro de la misma área de conocimiento.
+const todas = await getEntradas();
+const delArea = todas.filter((item) => item.data.area === area.id);
+const indice = delArea.findIndex((item) => item.id === entrada.id);
+const anterior = indice > 0 ? delArea[indice - 1] : null;
+const siguiente = indice >= 0 && indice < delArea.length - 1 ? delArea[indice + 1] : null;
+---
+
+<DocLayout
+  titulo={entrada.data.titulo}
+  descripcion={entrada.data.descripcion}
+  areaActiva={area.id}
+  categoriaActiva={categoria.id}
+  entradaActiva={entrada.id}
+  headings={headings}
+>
+  <MigasPan
+    items={[
+      { nombre: area.nombre, href: urlDeArea(area.id) },
+      { nombre: categoria.nombre, href: urlDeCategoria(area.id, categoria.id) },
+      { nombre: entrada.data.titulo },
+    ]}
+  />
+
+  <article>
+    <header class="entrada-cabecera">
+      <div class="meta meta--arriba">
+        <span class="chip chip--acento">{categoria.nombre}</span>
+        <span class="chip chip--nivel">Nivel {entrada.data.nivel}</span>
+        <span>{formatearFecha(entrada.data.fecha)}</span>
+        <span aria-hidden="true">·</span>
+        <span>{minutos} min de lectura</span>
+      </div>
+      <h1>{entrada.data.titulo}</h1>
+      <p class="entrada-cabecera__desc">{entrada.data.descripcion}</p>
+      {
+        entrada.data.etiquetas.length > 0 && (
+          <div class="meta">
+            {entrada.data.etiquetas.map((etiqueta) => (
+              <span class="chip">#{etiqueta}</span>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="prosa">
+      <Content />
+    </div>
+
+    <nav class="paginacion-entradas" aria-label={`Más entradas de ${area.nombre}`}>
+      {
+        anterior ? (
+          <a href={urlDeEntrada(anterior)}>
+            <span class="dir">← Anterior</span>
+            <span class="nombre">{anterior.data.titulo}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        siguiente ? (
+          <a class="siguiente" href={urlDeEntrada(siguiente)}>
+            <span class="dir">Siguiente →</span>
+            <span class="nombre">{siguiente.data.titulo}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+  </article>
+</DocLayout>
+
+<script>
+  // Ejercicios de opción múltiple: al elegir la correcta se revela la justificación.
+  document.querySelectorAll('.quiz').forEach((quiz) => {
+    const opciones = Array.from(quiz.querySelectorAll('.quiz__opcion'));
+    const justificacion = quiz.querySelector('.quiz__justificacion');
+
+    opciones.forEach((opcion) => {
+      opcion.addEventListener('click', () => {
+        if (opcion.dataset.correcta === 'true') {
+          opcion.classList.add('quiz__opcion--correcta');
+          quiz.classList.add('quiz--resuelto');
+          opciones.forEach((otra) => {
+            otra.disabled = true;
+          });
+          if (justificacion) justificacion.hidden = false;
+        } else {
+          opcion.classList.add('quiz__opcion--incorrecta');
+        }
+      });
+    });
+  });
+
+  // Buscador dentro de la entrada: encuentra palabras en el contenido, las
+  // resalta y permite saltar entre las coincidencias (Enter / flechas).
+  {
+    const prosa = document.querySelector('.prosa');
+    const campo = document.getElementById('buscar-entrada') as HTMLInputElement | null;
+    const estado = document.getElementById('buscar-entrada-estado');
+    const nav = document.getElementById('buscar-entrada-nav');
+    const btnAnterior = document.getElementById('buscar-entrada-anterior') as HTMLButtonElement | null;
+    const btnSiguiente = document.getElementById('buscar-entrada-siguiente') as HTMLButtonElement | null;
+    const btnLimpiar = document.getElementById('buscar-entrada-limpiar') as HTMLButtonElement | null;
+
+    let marcas: HTMLElement[] = [];
+    let actual = -1;
+    let temporizador: number | undefined;
+
+    const normalizar = (texto: string): string =>
+      texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    // Devuelve las palabras buscadas, sin acentos ni mayúsculas.
+    const listaTerminos = (consulta: string): string[] =>
+      [...new Set(normalizar(consulta).split(/\s+/).filter(Boolean))];
+
+    function quitarMarcas(): void {
+      marcas.forEach((marca) => {
+        const padre = marca.parentNode;
+        if (!padre) return;
+        padre.replaceChild(document.createTextNode(marca.textContent ?? ''), marca);
+        padre.normalize();
+      });
+      marcas = [];
+      actual = -1;
+    }
+
+    // Envuelve en <mark> cada coincidencia dentro de un nodo de texto.
+    function marcarNodo(nodo: Text, terminos: string[]): void {
+      const texto = nodo.nodeValue ?? '';
+
+      // Normaliza guardando, por cada carácter normalizado, su índice original.
+      let normalizado = '';
+      const mapa: number[] = [];
+      for (let i = 0; i < texto.length; i++) {
+        const base = texto[i].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        for (let k = 0; k < base.length; k++) {
+          normalizado += base[k];
+          mapa.push(i);
+        }
+      }
+      mapa.push(texto.length);
+
+      const rangos: Array<[number, number]> = [];
+      for (const termino of terminos) {
+        let indice = normalizado.indexOf(termino);
+        while (indice !== -1) {
+          rangos.push([indice, indice + termino.length]);
+          indice = normalizado.indexOf(termino, indice + termino.length);
+        }
+      }
+      if (rangos.length === 0) return;
+
+      // Une rangos que se solapan o se tocan.
+      rangos.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const unidos: Array<[number, number]> = [rangos[0]];
+      for (let i = 1; i < rangos.length; i++) {
+        const ultimo = unidos[unidos.length - 1];
+        if (rangos[i][0] <= ultimo[1]) ultimo[1] = Math.max(ultimo[1], rangos[i][1]);
+        else unidos.push(rangos[i]);
+      }
+
+      const fragmento = document.createDocumentFragment();
+      let cursor = 0;
+      for (const [inicioNorm, finNorm] of unidos) {
+        const inicio = mapa[inicioNorm];
+        const fin = mapa[finNorm];
+        if (inicio > cursor) {
+          fragmento.appendChild(document.createTextNode(texto.slice(cursor, inicio)));
+        }
+        const marca = document.createElement('mark');
+        marca.className = 'coincidencia';
+        marca.textContent = texto.slice(inicio, fin);
+        fragmento.appendChild(marca);
+        marcas.push(marca);
+        cursor = fin;
+      }
+      if (cursor < texto.length) {
+        fragmento.appendChild(document.createTextNode(texto.slice(cursor)));
+      }
+      nodo.parentNode?.replaceChild(fragmento, nodo);
+    }
+
+    function actualizarEstado(): void {
+      if (!estado) return;
+      const total = marcas.length;
+      const hayConsulta = !!campo && campo.value.trim().length > 0;
+
+      if (total === 0) {
+        estado.textContent = hayConsulta ? 'Sin coincidencias.' : 'Escribí para buscar.';
+      } else {
+        estado.textContent =
+          actual + 1 + ' de ' + total + (total === 1 ? ' coincidencia' : ' coincidencias');
+      }
+
+      if (nav) nav.hidden = total === 0;
+      if (btnLimpiar) btnLimpiar.hidden = !hayConsulta;
+      const pocas = total < 2;
+      if (btnAnterior) btnAnterior.disabled = pocas;
+      if (btnSiguiente) btnSiguiente.disabled = pocas;
+    }
+
+    function activar(indice: number, desplazar: boolean): void {
+      if (marcas.length === 0) return;
+      actual = (indice + marcas.length) % marcas.length;
+      marcas.forEach((marca, i) => marca.classList.toggle('coincidencia--activa', i === actual));
+      if (desplazar) {
+        const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        marcas[actual].scrollIntoView({ block: 'center', behavior: reducir ? 'auto' : 'smooth' });
+      }
+      actualizarEstado();
+    }
+
+    function buscar(): void {
+      if (!prosa || !campo) return;
+      quitarMarcas();
+      const terminos = listaTerminos(campo.value);
+
+      if (terminos.length === 0) {
+        actualizarEstado();
+        return;
+      }
+
+      const caminante = document.createTreeWalker(prosa, NodeFilter.SHOW_TEXT, {
+        acceptNode(nodo: Node): number {
+          if (!(nodo.nodeValue ?? '').trim()) return NodeFilter.FILTER_REJECT;
+          const etiqueta = (nodo.parentNode as HTMLElement | null)?.nodeName ?? '';
+          // No intervenimos el código resaltado ni el propio resaltado.
+          if (etiqueta === 'PRE' || etiqueta === 'SCRIPT' || etiqueta === 'STYLE' || etiqueta === 'MARK') {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+
+      const nodos: Text[] = [];
+      while (caminante.nextNode()) nodos.push(caminante.currentNode as Text);
+      nodos.forEach((nodo) => marcarNodo(nodo, terminos));
+
+      if (marcas.length > 0) activar(0, false);
+      else {
+        actual = -1;
+        actualizarEstado();
+      }
+    }
+
+    function programar(): void {
+      window.clearTimeout(temporizador);
+      temporizador = window.setTimeout(buscar, 150);
+    }
+
+    campo?.addEventListener('input', programar);
+    campo?.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Enter') {
+        evento.preventDefault();
+        if (marcas.length === 0) buscar();
+        else activar(actual + (evento.shiftKey ? -1 : 1), true);
+      } else if (evento.key === 'Escape' && campo.value) {
+        evento.preventDefault();
+        campo.value = '';
+        buscar();
+      }
+    });
+    btnLimpiar?.addEventListener('click', () => {
+      if (!campo) return;
+      campo.value = '';
+      buscar();
+      campo.focus();
+    });
+    btnAnterior?.addEventListener('click', () => activar(actual - 1, true));
+    btnSiguiente?.addEventListener('click', () => activar(actual + 1, true));
+
+    actualizarEstado();
+  }
+</script>

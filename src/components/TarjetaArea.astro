@@ -1,0 +1,23 @@
+---
+import { urlDeArea, type Area } from '../lib/contenido';
+
+interface Props {
+  area: Area;
+  totalEntradas: number;
+}
+
+const { area, totalEntradas } = Astro.props;
+---
+
+<a class="tarjeta" href={urlDeArea(area.id)} style={`--c-area:${area.color}`}>
+  <div class="tarjeta__area">
+    <span class="tarjeta__logo" style={`background:${area.color}`} aria-hidden="true">{area.nombre.charAt(0)}</span>
+    <h3>{area.nombre}</h3>
+  </div>
+  <p>{area.descripcion}</p>
+  <div class="tarjeta__pie">
+    <span>{totalEntradas} {totalEntradas === 1 ? 'entrada' : 'entradas'}</span>
+    <span aria-hidden="true">·</span>
+    <span>{area.categorias.length} categorías</span>
+  </div>
+</a>

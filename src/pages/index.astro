@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TarjetaArea from '../components/TarjetaArea.astro';
+import FilaEntrada from '../components/FilaEntrada.astro';
+import { areas, getEntradas, entradasDeArea, urlDeArea } from '../lib/contenido';
+
+const entradas = await getEntradas();
+const recientes = [...entradas]
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
+  .slice(0, 5);
+const totalPorArea: Record<string, number> = Object.fromEntries(
+  areas.map((area) => [area.id, entradasDeArea(entradas, area.id).length]),
+);
+const areaDestacada = areas.find((area) => totalPorArea[area.id] > 0) ?? areas[0];
+---
+
+<BaseLayout
+  titulo="Alaska"
+  descripcion="Cuaderno de estudio personal: cada entrada es un tema, explicado como en un libro, con analogías, ejemplos y ejercicios."
+>
+  <div class="contenedor">
+    <main id="contenido">
+      <section class="heroe">
+        <span class="heroe__etiqueta">Cuaderno de estudio personal</span>
+        <h1>Alaska</h1>
+        <p>
+          Cuaderno de estudio personal. Cada entrada es un tema, explicado como en un libro: ideas cortas,
+          analogías, ejemplos y ejercicios para comprobar lo aprendido.
+        </p>
+        <div class="heroe__acciones">
+          <a class="boton boton--primario" href={urlDeArea(areaDestacada.id)}>
+            Empezar por {areaDestacada.nombre} →
+          </a>
+          <a class="boton boton--secundario" href="#titulo-uso">Cómo usar el sitio</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-areas">
+        <div class="seccion-titulo">
+          <h2 id="titulo-areas">Áreas de conocimiento</h2>
+        </div>
+        <div class="rejilla rejilla--2">
+          {areas.map((area) => <TarjetaArea area={area} totalEntradas={totalPorArea[area.id]} />)}
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-recientes">
+        <div class="seccion-titulo">
+          <h2 id="titulo-recientes">Últimas entradas</h2>
+        </div>
+        {
+          recientes.length > 0 ? (
+            recientes.map((entrada) => <FilaEntrada entrada={entrada} mostrarArea />)
+          ) : (
+            <p class="estado-vacio">Todavía no hay entradas publicadas.</p>
+          )
+        }
+      </section>
+
+      <section aria-labelledby="titulo-uso">
+        <div class="seccion-titulo">
+          <h2 id="titulo-uso">Cómo usar este sitio</h2>
+        </div>
+        <ol>
+          <li><strong>Elegí un área</strong> en la portada (por ejemplo, Desarrollo Web).</li>
+          <li><strong>Abrí una entrada:</strong> cada una es un tema independiente con su propia estructura.</li>
+          <li><strong>Leé con calma:</strong> las ideas cortas y las analogías están para entender, no para memorizar.</li>
+          <li><strong>Resolvé los ejercicios</strong> al final de cada entrada y desplegá las respuestas para verificar.</li>
+          <li><strong>Navegá con el índice</strong> lateral para saltar entre temas sin perderte.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</BaseLayout>

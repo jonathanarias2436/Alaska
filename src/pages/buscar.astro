@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilaEntrada from '../components/FilaEntrada.astro';
+import { getEntradas, metadatosDe } from '../lib/contenido';
+
+const entradas = await getEntradas();
+
+/** Normaliza texto para comparar: minúsculas y sin tildes. */
+const normalizar = (texto: string): string =>
+  texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+/** Quita de un Markdown las etiquetas y símbolos para quedarnos con las palabras. */
+function soloPalabras(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_`|~\-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const indice = entradas.map((entrada) => {
+  const { area, categoria } = metadatosDe(entrada);
+  const titulo = entrada.data.titulo;
+  const descripcion = entrada.data.descripcion;
+  const resto = [
+    entrada.data.etiquetas.join(' '),
+    area.nombre,
+    categoria.nombre,
+    entrada.data.nivel,
+    soloPalabras(entrada.body ?? ''),
+  ].join(' ');
+
+  return {
+    entrada,
+    dTitulo: normalizar(titulo),
+    dDesc: normalizar(descripcion),
+    dResto: normalizar(resto),
+  };
+});
+---
+
+<BaseLayout
+  titulo="Buscar"
+  descripcion="Buscá por palabra entre todas las entradas del cuaderno de estudio."
+>
+  <div class="contenedor">
+    <main id="contenido">
+      <header class="buscador-cabecera">
+        <h1>Buscar entradas</h1>
+        <p>
+          Escribí una o varias palabras y se filtrarán las entradas que las contienen. Se
+          busca en el título, la descripción, las etiquetas y el contenido de cada entrada.
+        </p>
+      </header>
+
+      <form id="form-busqueda" class="buscador" role="search" novalidate>
+        <label class="oculto-visual" for="campo-busqueda">Buscar entradas por palabra</label>
+        <div class="buscador__campo">
+          <svg
+            class="buscador__icono"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="campo-busqueda"
+            name="q"
+            type="search"
+            class="buscador__input"
+            placeholder="Ej.: docker, api, arquitectura…"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            aria-describedby="ayuda-busqueda estado-busqueda"
+          />
+          <button
+            type="button"
+            id="limpiar-busqueda"
+            class="buscador__limpiar"
+            hidden
+            aria-label="Borrar búsqueda"
+            title="Borrar búsqueda"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <p id="ayuda-busqueda" class="buscador__ayuda">
+          Tipeá varias palabras para acotar: se muestran las entradas que las contengan todas.
+          Atajos: <kbd>/</kbd> enfoca el buscador y <kbd>Esc</kbd> lo vacía.
+        </p>
+
+        <p id="estado-busqueda" class="buscador__estado" role="status" aria-live="polite">
+          Mostrando las {indice.length} entradas.
+        </p>
+      </form>
+
+      <ul id="resultados" class="resultados" aria-label="Resultados de búsqueda">
+        {
+          indice.map(({ entrada, dTitulo, dDesc, dResto }) => (
+            <li class="resultado" data-titulo={dTitulo} data-desc={dDesc} data-resto={dResto}>
+              <FilaEntrada entrada={entrada} mostrarArea />
+              <p class="resultado__nota" hidden>Coincidencia dentro del contenido de la entrada</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p id="sin-resultados" class="estado-vacio" hidden>
+        No se encontraron entradas con esas palabras. Probá con menos términos, revisá la
+        ortografía o buscá por una sola palabra clave.
+      </p>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('form-busqueda');
+  const campo = document.getElementById('campo-busqueda') as HTMLInputElement | null;
+  const contenedor = document.getElementById('resultados');
+  const estado = document.getElementById('estado-busqueda');
+  const limpiar = document.getElementById('limpiar-busqueda');
+  const sinResultados = document.getElementById('sin-resultados');
+  const items = contenedor ? Array.from(contenedor.querySelectorAll<HTMLElement>('.resultado')) : [];
+
+  const normalizar = (texto: string): string =>
+    texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const escaparHtml = (texto: string): string =>
+    texto.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
+  const escaparRegex = (texto: string): string => texto.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  const listaTerminos = (consulta: string): string[] =>
+    [...new Set(normalizar(consulta).split(/\s+/).filter(Boolean))];
+
+  /** Resalta en un elemento todas las apariciones de los términos buscados. */
+  function resaltar(elemento: Element | null, terminos: string[]): void {
+    if (!elemento) return;
+    const html = elemento as HTMLElement;
+    const original = html.dataset.textoOriginal ?? html.textContent ?? '';
+    html.dataset.textoOriginal = original;
+
+    if (terminos.length === 0) {
+      html.textContent = original;
+      return;
+    }
+
+    const patron = terminos
+      .slice()
+      .sort((a, b) => b.length - a.length)
+      .map(escaparRegex)
+      .join('|');
+
+    html.innerHTML = escaparHtml(original).replace(
+      new RegExp('(' + patron + ')', 'gi'),
+      '<mark class="resaltado">$1</mark>',
+    );
+  }
+
+  let temporizador: number | undefined;
+
+  function aplicar(): void {
+    if (!campo) return;
+    const consulta = campo.value.trim();
+    const terminos = listaTerminos(consulta);
+    let visibles = 0;
+
+    items.forEach((item) => {
+      const titulo = item.dataset.titulo ?? '';
+      const desc = item.dataset.desc ?? '';
+      const resto = item.dataset.resto ?? '';
+      const todo = titulo + ' ' + desc + ' ' + resto;
+      const coincide = terminos.length === 0 || terminos.every((t) => todo.includes(t));
+
+      item.hidden = !coincide;
+      if (coincide) visibles += 1;
+
+      resaltar(item.querySelector('.fila-entrada__titulo'), terminos);
+      resaltar(item.querySelector('.fila-entrada__desc'), terminos);
+
+      const nota = item.querySelector('.resultado__nota');
+      if (nota) {
+        const enResumen =
+          terminos.length > 0 && terminos.some((t) => titulo.includes(t) || desc.includes(t));
+        nota.hidden = !(terminos.length > 0 && !enResumen);
+      }
+    });
+
+    if (sinResultados) sinResultados.hidden = visibles > 0;
+    if (limpiar) limpiar.hidden = consulta.length === 0;
+
+    if (estado) {
+      if (terminos.length === 0) {
+        estado.textContent = 'Mostrando las ' + items.length + ' entradas.';
+      } else if (visibles === 0) {
+        estado.textContent = 'Sin resultados.';
+      } else {
+        estado.textContent =
+          'Se encontraron ' + visibles + ' ' + (visibles === 1 ? 'entrada' : 'entradas') + '.';
+      }
+    }
+
+    const url = new URL(window.location.href);
+    if (consulta) url.searchParams.set('q', consulta);
+    else url.searchParams.delete('q');
+    window.history.replaceState({}, '', url);
+  }
+
+  function programar(): void {
+    window.clearTimeout(temporizador);
+    temporizador = window.setTimeout(aplicar, 120);
+  }
+
+  form?.addEventListener('submit', (evento) => evento.preventDefault());
+  campo?.addEventListener('input', programar);
+  limpiar?.addEventListener('click', () => {
+    if (!campo) return;
+    campo.value = '';
+    aplicar();
+    campo.focus();
+  });
+  campo?.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && campo.value) {
+      evento.preventDefault();
+      campo.value = '';
+      aplicar();
+    }
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== '/' || !campo || document.activeElement === campo) return;
+    const activo = document.activeElement as HTMLElement | null;
+    const escribiendo =
+      !!activo &&
+      (activo.tagName === 'INPUT' || activo.tagName === 'TEXTAREA' || activo.isContentEditable);
+    if (!escribiendo) {
+      evento.preventDefault();
+      campo.focus();
+    }
+  });
+
+  const inicial = new URL(window.location.href).searchParams.get('q');
+  if (inicial && campo) campo.value = inicial;
+  aplicar();
+  if (!inicial && campo && window.matchMedia('(pointer: fine)').matches) campo.focus();
+</script>

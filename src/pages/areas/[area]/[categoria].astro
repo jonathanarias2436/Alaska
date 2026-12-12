@@ -1,0 +1,54 @@
+---
+import DocLayout from '../../../layouts/DocLayout.astro';
+import MigasPan from '../../../components/MigasPan.astro';
+import FilaEntrada from '../../../components/FilaEntrada.astro';
+import { areas, entradasDeCategoria, getEntradas, urlDeArea } from '../../../lib/contenido';
+import type { Area, Categoria } from '../../../data/taxonomia';
+
+export function getStaticPaths() {
+  return areas.flatMap((area) =>
+    area.categorias.map((categoria) => ({
+      params: { area: area.id, categoria: categoria.id },
+      props: { area, categoria },
+    })),
+  );
+}
+
+interface Props {
+  area: Area;
+  categoria: Categoria;
+}
+
+const { area, categoria } = Astro.props;
+const entradas = await getEntradas();
+const lista = entradasDeCategoria(entradas, area.id, categoria.id);
+---
+
+<DocLayout
+  titulo={`${categoria.nombre} · ${area.nombre}`}
+  descripcion={categoria.descripcion}
+  areaActiva={area.id}
+  categoriaActiva={categoria.id}
+>
+  <MigasPan items={[{ nombre: area.nombre, href: urlDeArea(area.id) }, { nombre: categoria.nombre }]} />
+
+  <header class="entrada-cabecera">
+    <h1>{categoria.nombre}</h1>
+    <p class="entrada-cabecera__desc">{categoria.descripcion}</p>
+    <div class="meta">
+      <span class="chip chip--acento">{area.nombre}</span>
+      <span class="chip">{lista.length} {lista.length === 1 ? 'entrada' : 'entradas'}</span>
+    </div>
+  </header>
+
+  {
+    lista.length > 0 ? (
+      lista.map((entrada) => <FilaEntrada entrada={entrada} />)
+    ) : (
+      <p class="estado-vacio">
+        Aún no hay entradas en esta categoría. Seleccioná otra del índice o volvé a{' '}
+        <a href={urlDeArea(area.id)}>{area.nombre}</a>.
+      </p>
+    )
+  }
+</DocLayout>

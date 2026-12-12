@@ -1,0 +1,35 @@
+---
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getEntradas } from '../lib/contenido';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  areaActiva?: string;
+  categoriaActiva?: string;
+  entradaActiva?: string;
+  headings?: MarkdownHeading[];
+}
+
+const { titulo, descripcion, areaActiva, categoriaActiva, entradaActiva, headings } = Astro.props;
+const entradas = await getEntradas();
+---
+
+<BaseLayout titulo={titulo} descripcion={descripcion} areaActiva={areaActiva}>
+  <div class="contenedor contenedor--docs">
+    <aside>
+      <Sidebar
+        entradas={entradas}
+        areaActiva={areaActiva}
+        categoriaActiva={categoriaActiva}
+        entradaActiva={entradaActiva}
+        headings={headings}
+      />
+    </aside>
+    <main id="contenido">
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

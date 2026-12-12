@@ -1,0 +1,24 @@
+---
+import { formatearFecha, minutosDeLectura, metadatosDe, urlDeEntrada, type Entrada } from '../lib/contenido';
+
+interface Props {
+  entrada: Entrada;
+  mostrarArea?: boolean;
+}
+
+const { entrada, mostrarArea = false } = Astro.props;
+const { area } = metadatosDe(entrada);
+const minutos = minutosDeLectura(entrada.body ?? '');
+---
+
+<a class="fila-entrada" href={urlDeEntrada(entrada)}>
+  <h3 class="fila-entrada__titulo">{entrada.data.titulo}</h3>
+  <p class="fila-entrada__desc">{entrada.data.descripcion}</p>
+  <div class="meta">
+    {mostrarArea && <span class="chip chip--acento">{area.nombre}</span>}
+    <span class="chip chip--nivel">{entrada.data.nivel}</span>
+    <span>{formatearFecha(entrada.data.fecha)}</span>
+    <span aria-hidden="true">·</span>
+    <span>{minutos} min de lectura</span>
+  </div>
+</a>

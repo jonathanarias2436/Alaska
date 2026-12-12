@@ -1,0 +1,55 @@
+---
+import DocLayout from '../../layouts/DocLayout.astro';
+import MigasPan from '../../components/MigasPan.astro';
+import FilaEntrada from '../../components/FilaEntrada.astro';
+import { areas, categoriasConEntradas, getEntradas, urlDeCategoria } from '../../lib/contenido';
+import type { Area } from '../../data/taxonomia';
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { area: area.id }, props: { area } }));
+}
+
+interface Props {
+  area: Area;
+}
+
+const { area } = Astro.props;
+const entradas = await getEntradas();
+const grupos = categoriasConEntradas(entradas, area.id);
+const total = grupos.reduce((suma, grupo) => suma + grupo.entradas.length, 0);
+---
+
+<DocLayout titulo={area.nombre} descripcion={area.descripcion} areaActiva={area.id}>
+  <MigasPan items={[{ nombre: area.nombre }]} />
+
+  <header class="entrada-cabecera">
+    <h1>{area.nombre}</h1>
+    <p class="entrada-cabecera__desc">{area.descripcion}</p>
+    <div class="meta">
+      <span class="chip chip--acento">{total} {total === 1 ? 'entrada' : 'entradas'}</span>
+      <span class="chip">{grupos.length} {grupos.length === 1 ? 'categoría con contenido' : 'categorías con contenido'}</span>
+    </div>
+  </header>
+
+  {
+    grupos.length > 0 ? (
+      grupos.map(({ categoria, entradas: lista }) => (
+        <section aria-labelledby={`cat-${categoria.id}`}>
+          <div class="seccion-titulo">
+            <h2 id={`cat-${categoria.id}`}>{categoria.nombre}</h2>
+            <a href={urlDeCategoria(area.id, categoria.id)}>Ver categoría →</a>
+          </div>
+          <p class="descripcion-categoria">{categoria.descripcion}</p>
+          {lista.map((entrada) => (
+            <FilaEntrada entrada={entrada} />
+          ))}
+        </section>
+      ))
+    ) : (
+      <p class="estado-vacio">
+        Esta área todavía no tiene entradas. Cuando agregues un archivo Markdown en
+        <code>src/content/entradas</code> con <code>area: "{area.id}"</code>, aparecerá aquí.
+      </p>
+    )
+  }
+</DocLayout>

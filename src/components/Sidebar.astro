@@ -1,0 +1,149 @@
+---
+import type { MarkdownHeading } from 'astro';
+import TableOfContents from './TableOfContents.astro';
+import {
+  areas,
+  categoriasConEntradas,
+  entradasDeCategoria,
+  urlDeArea,
+  urlDeCategoria,
+  urlDeEntrada,
+  type Entrada,
+} from '../lib/contenido';
+
+interface Props {
+  entradas: Entrada[];
+  areaActiva?: string;
+  categoriaActiva?: string;
+  entradaActiva?: string;
+  headings?: MarkdownHeading[];
+}
+
+const { entradas, areaActiva, categoriaActiva, entradaActiva, headings } = Astro.props;
+
+// Al leer una entrada, el panel muestra sus secciones en lugar de las áreas.
+const secciones = (headings ?? []).filter((h) => h.depth === 2 || h.depth === 3);
+const modoEntrada = secciones.length > 0;
+---
+
+<nav
+  id="navegacion-lateral"
+  class="sidebar"
+  data-abierto="false"
+  aria-label={modoEntrada ? 'Secciones de la entrada' : 'Índice de contenidos'}
+>
+  <div class="sidebar__fila-cerrar">
+    <span class="sidebar__etiqueta">{modoEntrada ? 'Secciones' : 'Índice'}</span>
+    <button type="button" class="boton-icono sidebar__cerrar" aria-label="Cerrar índice de contenidos">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  {
+    modoEntrada ? (
+      <>
+        <div class="sidebar__busqueda">
+          <section class="buscador-entrada" aria-label="Buscar palabras dentro de esta entrada">
+            <label class="buscador-entrada__etiqueta" for="buscar-entrada">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              Buscar en esta entrada
+            </label>
+            <div class="buscador-entrada__campo">
+              <input
+                id="buscar-entrada"
+                type="search"
+                class="buscador-entrada__input"
+                placeholder="Palabra en el contenido…"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="buscar-entrada-estado"
+              />
+              <button
+                type="button"
+                id="buscar-entrada-limpiar"
+                class="buscador-entrada__limpiar"
+                hidden
+                aria-label="Borrar búsqueda de la entrada"
+                title="Borrar búsqueda"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                </svg>
+              </button>
+            </div>
+            <div class="buscador-entrada__controles">
+              <p id="buscar-entrada-estado" class="buscador-entrada__estado" role="status" aria-live="polite">
+                Escribí para buscar.
+              </p>
+              <div class="buscador-entrada__nav" id="buscar-entrada-nav" hidden>
+                <button type="button" id="buscar-entrada-anterior" class="boton-icono" aria-label="Coincidencia anterior" title="Anterior">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <polyline points="18 15 12 9 6 15" />
+                  </svg>
+                </button>
+                <button type="button" id="buscar-entrada-siguiente" class="boton-icono" aria-label="Siguiente coincidencia" title="Siguiente">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <TableOfContents headings={headings ?? []} />
+      </>
+    ) : (
+      <>
+        <p class="sidebar__titulo">Áreas de conocimiento</p>
+        {areas.map((area) => {
+      const activa = areaActiva === area.id;
+      const grupos = activa ? categoriasConEntradas(entradas, area.id) : [];
+      return (
+        <div class="sidebar__grupo">
+          <a
+            class="sidebar__area"
+            href={urlDeArea(area.id)}
+            aria-current={activa && !categoriaActiva && !entradaActiva ? 'page' : undefined}
+          >
+            <span class="punto-area" style={`background:${area.color}`} aria-hidden="true" />
+            {area.nombre}
+          </a>
+
+          {activa &&
+            grupos.map(({ categoria, entradas: lista }) => (
+              <div>
+                <a
+                  class="sidebar__categoria"
+                  href={urlDeCategoria(area.id, categoria.id)}
+                  aria-current={categoriaActiva === categoria.id ? 'page' : undefined}
+                >
+                  {categoria.nombre}
+                </a>
+                <ul class="sidebar__entradas">
+                  {lista.map((entrada) => (
+                    <li>
+                      <a
+                        href={urlDeEntrada(entrada)}
+                        aria-current={entradaActiva === entrada.id ? 'page' : undefined}
+                      >
+                        {entrada.data.titulo}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+        </div>
+      );
+    })}
+      </>
+    )
+  }
+</nav>

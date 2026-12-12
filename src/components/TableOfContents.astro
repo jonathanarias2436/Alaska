@@ -1,0 +1,51 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const visibles = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  visibles.length > 0 && (
+    <nav class="toc" aria-label="En esta entrada">
+      <p class="toc__titulo">En esta entrada</p>
+      <ul>
+        {visibles.map((h) => (
+          <li class={`nivel-${h.depth}`}>
+            <a href={`#${h.slug}`} data-toc-link={h.slug}>
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<script>
+  // Resalta en el índice la sección visible mientras se hace scroll.
+  const enlaces = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const encabezados = enlaces
+    .map((enlace) => document.getElementById(enlace.dataset.tocLink ?? ''))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (encabezados.length > 0) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        const visible = entradas
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!visible) return;
+        enlaces.forEach((enlace) =>
+          enlace.classList.toggle('activo', enlace.dataset.tocLink === visible.target.id),
+        );
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 },
+    );
+    encabezados.forEach((el) => observador.observe(el));
+  }
+</script>

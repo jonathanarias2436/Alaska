@@ -1,0 +1,125 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { areas } from '../lib/contenido';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  areaActiva?: string;
+}
+
+const {
+  titulo,
+  descripcion = 'Cuaderno de estudio personal: apuntes didácticos de desarrollo web y concursos públicos.',
+  areaActiva,
+} = Astro.props;
+
+// Tiñe toda la interfaz con el color del área activa (si la hay).
+const colorArea = areas.find((area) => area.id === areaActiva)?.color ?? '#2563eb';
+
+const tituloCompleto = titulo === 'Alaska' ? titulo : `${titulo} · Alaska`;
+const favicon =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E";
+---
+
+<!doctype html>
+<html lang="es" style={`--acento-area-claro:${colorArea}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" href={favicon} />
+    <script is:inline>
+      // Aplica el tema guardado (o el del sistema) antes del primer pintado.
+      (function () {
+        try {
+          var guardado = localStorage.getItem('alaska-tema');
+          var prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = guardado || (prefiereOscuro ? 'dark' : 'light');
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="progreso" aria-hidden="true"></div>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header areaActiva={areaActiva} />
+    <slot />
+    <Footer />
+
+    <button type="button" class="overlay" tabindex="-1" aria-label="Cerrar índice de contenidos"></button>
+
+    <button type="button" class="arriba" aria-label="Volver arriba" title="Volver arriba">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"></path>
+        <path d="M5 12l7-7 7 7"></path>
+      </svg>
+    </button>
+
+    <script>
+      const raiz = document.documentElement;
+
+      // Alternar tema claro / oscuro.
+      document.querySelector('.boton-tema')?.addEventListener('click', () => {
+        const nuevo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
+        raiz.dataset.theme = nuevo;
+        try {
+          localStorage.setItem('alaska-tema', nuevo);
+        } catch (error) {
+          /* almacenamiento no disponible: se ignora */
+        }
+      });
+
+      // Índice lateral como panel deslizante en pantallas pequeñas.
+      const botonMenu = document.querySelector('.boton-menu');
+      const sidebar = document.querySelector('.sidebar');
+      const overlay = document.querySelector('.overlay');
+      const botonCerrar = document.querySelector('.sidebar__cerrar');
+
+      function abrirMenu(abrir: boolean) {
+        if (!sidebar || !botonMenu) return;
+        sidebar.setAttribute('data-abierto', String(abrir));
+        botonMenu.setAttribute('aria-expanded', String(abrir));
+        document.body.classList.toggle('menu-abierto', abrir);
+      }
+
+      botonMenu?.addEventListener('click', () => {
+        abrirMenu(sidebar?.getAttribute('data-abierto') !== 'true');
+      });
+      overlay?.addEventListener('click', () => abrirMenu(false));
+      botonCerrar?.addEventListener('click', () => abrirMenu(false));
+      document.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') abrirMenu(false);
+      });
+
+      // Barra de progreso, sombra de cabecera y botón "volver arriba".
+      const header = document.querySelector('.sitio-header');
+      const progreso = document.querySelector('.progreso');
+      const arriba = document.querySelector('.arriba');
+
+      function alScrollear() {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        header?.classList.toggle('sitio-header--pegado', y > 8);
+        arriba?.classList.toggle('visible', y > 520);
+        if (progreso) {
+          const total = document.documentElement.scrollHeight - window.innerHeight;
+          const porcentaje = total > 0 ? (y / total) * 100 : 0;
+          progreso.style.width = `${Math.min(100, Math.max(0, porcentaje))}%`;
+        }
+      }
+
+      window.addEventListener('scroll', alScrollear, { passive: true });
+      window.addEventListener('resize', alScrollear, { passive: true });
+      alScrollear();
+
+      arriba?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+  </body>
+</html>

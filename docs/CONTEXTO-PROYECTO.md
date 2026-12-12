@@ -1,0 +1,354 @@
+# Contexto del proyecto Alaska
+
+> **Para quien lea este documento (incluida otra IA):** este archivo es la **fuente de verdad del contexto** del proyecto Alaska. Antes de crear una entrada nueva o de cambiar cualquier cosa de la estructura, leé este documento completo.
+>
+> **Reglas de comportamiento obligatorias:**
+> 1. **No asumas decisiones.** Si algo no está especificado aquí o te genera dudas, **preguntale al usuario** antes de implementar. No inventes taxonomías, estilos ni convenciones nuevas por cuenta propia.
+> 2. **Mantené este documento actualizado.** Cada vez que el usuario y vos tomen una **decisión técnica** (nueva ruta, nuevo componente, cambio de esquema, nueva convención, cambio de estilo, etc.), agregá una fila al [Registro histórico de decisiones](#registro-histórico-de-decisiones) con la fecha y el detalle, y actualizá las secciones correspondientes de este mismo archivo.
+> 3. **Toda decisión queda fechada.** El objetivo es que cualquier IA futura entienda *qué* se decidió, *cuándo* y *por qué*, sin tener que reconstruirlo.
+
+---
+
+## 1. Descripción del proyecto
+
+**Alaska** es un sitio web **estático** de estudio personal con formato de blog. Cada pieza de contenido es una **entrada**, y cada entrada se organiza dentro de una **taxonomía de dos niveles**: **Área → Categoría → Entrada**.
+
+- El objetivo pedagógico es que cada entrada se lea **como un capítulo de libro**: muy didáctica, con **analogías**, ideas clave y **ejercicios** para comprobar lo aprendido.
+- El sitio es de uso personal, en **español**, y prioriza una **interfaz intuitiva**, **responsive**, con **usabilidad** y **accesibilidad** como principios transversales.
+
+---
+
+## 2. Stack técnico
+
+| Elemento | Decisión |
+| --- | --- |
+| Framework | **Astro 5.x** (sitio estático / SSG) |
+| Contenido | **Markdown** en `src/content/entradas/` con **Content Collections** (`astro:content`) y loader `glob` |
+| Validación | **Zod** en `src/content.config.ts` |
+| Estilos | **CSS moderno** en `src/styles/global.css` (variables, `color-mix()`, `clamp()`, grid, `position: sticky`) |
+| Resaltado de código | **Shiki**, tema `github-dark`, `wrap: true` |
+| Autenticación / backend | **Ninguno** (sitio 100 % estático, sin servidor) |
+| Salida del build | Páginas HTML estáticas + JS *client-side* solo para interactividad (buscadores, tema, quiz) |
+
+**Configuración relevante** — [astro.config.mjs](file:///c:/PROYECTOS/alaska/astro.config.mjs):
+
+```js
+export default defineConfig({
+  site: 'https://alaska.local',
+  markdown: {
+    shikiConfig: { theme: 'github-dark', wrap: true },
+  },
+});
+```
+
+**Scripts** — [package.json](file:///c:/PROYECTOS/alaska/package.json): `npm run dev` (servidor en `http://localhost:4321/`), `npm run build`, `npm run preview`.
+
+---
+
+## 3. Estructura del proyecto
+
+```text
+alaska/
+├── docs/
+│   └── CONTEXTO-PROYECTO.md        ← este documento
+├── src/
+│   ├── components/
+│   │   ├── FilaEntrada.astro        ← fila de entrada en listados (usa urlDeEntrada)
+│   │   ├── Footer.astro
+│   │   ├── Header.astro             ← cabecera + enlace al buscador global
+│   │   ├── MigasPan.astro           ← migas de pan (Área › Categoría › Entrada)
+│   │   ├── Sidebar.astro            ← panel lateral: buscador de entrada (sticky) + TOC, o árbol de navegación
+│   │   ├── TableOfContents.astro    ← índice de la entrada (headings)
+│   │   └── TarjetaArea.astro
+│   ├── content/
+│   │   └── entradas/                ← UNA entrada = UN archivo .md (sin subcarpetas)
+│   │       └── fundamentos-desarrollo-web-2026.md
+│   ├── data/
+│   │   └── taxonomia.ts             ← FUENTE DE VERDAD de áreas y categorías
+│   ├── layouts/
+│   │   ├── BaseLayout.astro         ← <html>, tema claro/oscuro, cabecera, pie
+│   │   └── DocLayout.astro          ← layout de dos columnas (sidebar + contenido)
+│   ├── lib/
+│   │   └── contenido.ts             ← helpers (URLs, orden, metadatos, fecha, lectura)
+│   ├── pages/
+│   │   ├── index.astro                                  → /
+│   │   ├── buscar.astro                                 → /buscar
+│   │   └── areas/
+│   │       ├── [area].astro                             → /areas/<area>/
+│   │       └── [area]/[categoria].astro                 → /areas/<area>/<categoria>/
+│   │           └── [area]/[categoria]/[entrada].astro   → /areas/<area>/<categoria>/<id>/
+│   ├── styles/
+│   │   └── global.css
+│   └── content.config.ts            ← esquema Zod de la colección `entradas`
+├── astro.config.mjs
+└── package.json
+```
+
+---
+
+## 4. Taxonomía (fuente de verdad)
+
+La taxonomía vive **únicamente** en [taxonomia.ts](file:///c:/PROYECTOS/alaska/src/data/taxonomia.ts). **No se hardcodea** en ningún otro lugar. Si se agrega un área o una categoría, se hace aquí.
+
+### Áreas y sus categorías
+
+| Área (`id`) | Nombre | Color | Categorías (`id`) |
+| --- | --- | --- | --- |
+| `desarrollo-web` | Desarrollo Web | `#3b82f6` | `fundamentos`, `arquitectura`, `bases-de-datos`, `backend`, `frontend`, `devops`, `cloud`, `pruebas`, `seguridad` |
+| `concursos-publicos` | Concursos Públicos | `#10b981` | `derecho-constitucional`, `derecho-administrativo`, `lengua-y-redaccion`, `razonamiento-logico`, `matematicas`, `informatica-general`, `actualidades` |
+
+Cada área se declara con `id`, `nombre`, `descripcion`, `color` y `categorias[]`; cada categoría con `id`, `nombre` y `descripcion`.
+
+> ⚠️ **Aspecto a tener en cuenta (limitación real del esquema):** `content.config.ts` valida `area` contra `areasIds` y `categoria` contra `categoriasIds`, pero **`categoriasIds` es una lista plana con todas las categorías de todas las áreas**. Es decir, el esquema **no** verifica que la `categoria` pertenezca al `area` indicado. Esa coherencia (Área ↔ Categoría) la debe garantizar la persona/IA que crea la entrada, consultando la tabla de arriba.
+
+---
+
+## 5. Esquema del frontmatter de una entrada (exacto)
+
+Definido en [content.config.ts](file:///c:/PROYECTOS/alaska/src/content.config.ts). **Estos son los únicos campos válidos** (cualquier otro campo o valor inválido rompe el build):
+
+| Campo | Tipo | Obligatorio | Por defecto | Notas |
+| --- | --- | --- | --- | --- |
+| `titulo` | string | Sí | — | Título visible de la entrada |
+| `descripcion` | string | Sí | — | Resumen corto (se muestra en listados y buscador) |
+| `area` | enum | Sí | — | Uno de los `id` de área: `desarrollo-web`, `concursos-publicos` |
+| `categoria` | enum | Sí | — | Uno de los `id` de categoría; **debe pertenecer al área** |
+| `fecha` | fecha (`YYYY-MM-DD`) | Sí | — | Se convierte con `z.coerce.date()` |
+| `orden` | number | No | `0` | Orden manual dentro de la categoría (menor = primero) |
+| `nivel` | enum | No | `principiante` | `principiante` \| `intermedio` \| `avanzado` |
+| `etiquetas` | string[] | No | `[]` | Palabras clave para búsqueda/organización |
+| `destacada` | boolean | No | `false` | Marca editorial. **Hoy no afecta el orden** (ver §6) |
+
+**Ejemplo mínimo válido:**
+
+```yaml
+---
+titulo: "Mi título"
+descripcion: "Resumen de una o dos frases."
+area: "desarrollo-web"
+categoria: "fundamentos"
+fecha: 2026-12-13
+orden: 1
+nivel: "principiante"
+etiquetas: ["tema", "otro-tema"]
+destacada: false
+---
+```
+
+---
+
+## 6. Rutas y URLs
+
+Las URLs de las entradas siguen la **jerarquía completa** Área → Categoría → Entrada. Generadas por la ruta anidada [areas/[area]/[categoria]/[entrada].astro](file:///c:/PROYECTOS/alaska/src/pages/areas/[area]/[categoria]/[entrada].astro).
+
+| Página | Patrón de URL |
+| --- | --- |
+| Inicio | `/` |
+| Buscador global | `/buscar` |
+| Área | `/areas/<area>/` |
+| Categoría | `/areas/<area>/<categoria>/` |
+| Entrada | `/areas/<area>/<categoria>/<id>/` |
+
+**Todos los enlaces se construyen con los helpers** de [contenido.ts](file:///c:/PROYECTOS/alaska/src/lib/contenido.ts) — nunca se escriben a mano:
+
+- `urlDeEntrada(entrada)` → `/areas/{area}/{categoria}/{id}/`
+- `urlDeArea(areaId)` → `/areas/{area}/`
+- `urlDeCategoria(areaId, categoriaId)` → `/areas/{area}/{categoria}/`
+
+> ⚠️ **Regla de orden (oficial):** `getEntradas()` ordena por **`orden` ascendente** y, a igual `orden`, por **`fecha` descendente** (la más reciente primero). El campo `destacada` **no interviene en el orden**; es solo informativo/editorial.
+
+> ⚠️ **Las entradas NO deben estar en subcarpetas.** El `id` de una entrada proviene de su ruta dentro de `src/content/entradas/`. La ruta `[entrada].astro` usa **un solo segmento dinámico**, así que si el archivo estuviera en una subcarpeta su `id` contendría `/` y la URL se rompería. **Un archivo plano = una entrada.**
+
+---
+
+## 7. Reglas para archivos de entrada
+
+- **Un archivo = una entrada.** Ubicación: `src/content/entradas/<id>.md`.
+- El **nombre del archivo ES el `id`** y se usa como último segmento de la URL. Por lo tanto debe ser una **slug**: minúsculas, sin tildes ni `ñ`, palabras separadas por guiones. Ej.: `fundamentos-desarrollo-web-2026.md`.
+- **Sin subcarpetas** (ver §6).
+- Formato **Markdown** (`.md`), con frontmatter YAML al inicio.
+- Se permite **HTML embebido** en el Markdown para bloques especiales (`.banner`, `.quiz`, tablas, etc.), como se detalla en §8.
+
+---
+
+## 8. Estilo editorial y didáctico (preferencias)
+
+Toda entrada debe sentirse como un **capítulo corto de un libro**: claro, progresivo y con refuerzo activo. Convenciones ya usadas en [fundamentos-desarrollo-web-2026.md](file:///c:/PROYECTOS/alaska/src/content/entradas/fundamentos-desarrollo-web-2026.md) y que deben repetirse:
+
+1. **Banner de apertura** ("Cómo leer esta entrada") al inicio:
+
+   ```html
+   <div class="banner">
+     <h2>Cómo leer esta entrada</h2>
+     <p>Explicá brevemente el objetivo y cómo leerla.</p>
+   </div>
+   ```
+
+2. **Secciones con `##` (H2)** y subsecciones con `###` (H3). El índice lateral (TOC) se arma automáticamente con los `H2` y `H3`.
+3. **Analogías** que expliquen cada concepto abstracto con algo cotidiano (una casa, un restaurante, etc.), introducidas con la palabra **"Analogía:"** en negrita.
+4. **Ideas clave** en cita, empezando con `> **Idea clave:** ...`.
+5. **Tablas** cuando se comparan fases, categorías o herramientas.
+6. **Negritas** para los términos y nombres importantes.
+7. **Glosario mínimo** al final del cuerpo (opcional pero recomendado).
+8. **Ejercicios para comprobar lo aprendido** al final (ver patrón de quiz abajo).
+9. **Sección "Para seguir estudiando"** que enlaza con el siguiente paso natural del área.
+10. **Tono:** en segunda persona ("vas a…", "podés…"), motivador y sin jerga innecesaria. Lenguaje en **español**.
+
+### Patrón de "ejercicio / quiz" (opcional pero preferido)
+
+Cada bloque es un `<div class="quiz">` con una pregunta, opciones como botones y una justificación oculta que se revela al acertar. **La estructura de clases es exacta** y el JS del [layout de la entrada](file:///c:/PROYECTOS/alaska/src/pages/areas/[area]/[categoria]/[entrada].astro) depende de ella:
+
+```html
+<div class="quiz">
+  <p class="quiz__pregunta"><strong>1.</strong> ¿Enunciado de la pregunta?</p>
+  <div class="quiz__opciones">
+    <button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">Opción incorrecta.</span></button>
+    <button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">Opción correcta.</span></button>
+    <button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Otra opción incorrecta.</span></button>
+  </div>
+  <p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Explicación del porqué.</p>
+</div>
+```
+
+- Exactamente **una** opción con `data-correcta="true"`.
+- La justificación lleva `aria-live="polite"` y `hidden` (se muestra por JS al acertar).
+- Las preguntas van numeradas (`<strong>1.</strong>`, `2.`, …).
+
+---
+
+## 9. Interfaz, usabilidad y accesibilidad (preferencias)
+
+Principios transversales que toda nueva pantalla/componente debe respetar:
+
+- **Usabilidad intuitiva:** navegación clara, jerarquía visual, atajos de teclado, sin elementos redundantes.
+- **Accesibilidad:** `skip-link`, foco visible (`:focus-visible`), ARIA correcto (`role="search"`, `aria-live`, `aria-current`, `aria-label`), contraste suficiente.
+- **Responsive:** layout de dos columnas (sidebar sticky + contenido) que colapsa a una columna en pantallas pequeñas (`@media max-width: 900px`).
+- **Tema claro/oscuro:** controlado con `data-theme` en `<html>` y persistido en `localStorage`.
+- **Respeto por el usuario:** `prefers-reduced-motion` y estilos de impresión (los buscadores y controles no se imprimen).
+- **CSS moderno:** usar variables (`--fondo`, `--borde`, `--error`, etc.) y `color-mix()` en lugar de colores fijos; `clamp()` para tipografía fluida.
+
+---
+
+## 10. Buscadores (dos niveles)
+
+1. **Buscador global** — página [/buscar](file:///c:/PROYECTOS/alaska/src/pages/buscar.astro), enlazada desde el ícono de [Header.astro](file:///c:/PROYECTOS/alaska/src/components/Header.astro).
+   - El índice se genera **en build** (SSG) y el filtrado es **client-side**.
+   - Normaliza (sin tildes, sin mayúsculas), usa lógica **AND** (todas las palabras deben aparecer), debounce (~120 ms), resalta con `<mark class="resaltado">`, sincroniza la URL con `?q=`, atajo `/` para enfocar y `Esc` para limpiar.
+   - Sin JS, la página lista todas las entradas (degradación correcta).
+
+2. **Buscador dentro de la entrada** — vive en el panel lateral ([Sidebar.astro](file:///c:/PROYECTOS/alaska/src/components/Sidebar.astro)), **sticky**, solo cuando se está leyendo una entrada.
+   - Recorre el contenido con `TreeWalker` sobre `.prosa` (excluyendo `PRE`, `SCRIPT`, `STYLE`, `MARK`), envuelve coincidencias en `<mark class="coincidencia">` y permite navegar con anterior/siguiente (`Enter` / `Shift+Enter` / `Esc`).
+   - Mapea índices normalizado→original para soportar tildes.
+
+---
+
+## 11. Cómo crear una nueva entrada (checklist)
+
+1. **Confirmá la taxonomía.** Si el tema no encaja en un área/categoría existente, **preguntá al usuario** si se crea una nueva (y editala en [taxonomia.ts](file:///c:/PROYECTOS/alaska/src/data/taxonomia.ts)). No inventes categorías.
+2. **Elegí `area` y `categoria`** de la tabla en §4, verificando que la categoría **pertenece** a esa área.
+3. **Creá el archivo** `src/content/entradas/<slug>.md` (plano, sin subcarpetas; slug en minúsculas sin tildes).
+4. **Escribí el frontmatter** con los campos de §5 (los obligatorios siempre).
+5. **Decidí `orden`**: menor = aparece antes dentro de la categoría. Usá el siguiente número libre.
+6. **Escribí el cuerpo** siguiendo el estilo de §8 (banner, analogías, ideas clave, tablas, glosario, ejercicios).
+7. **Verificá** con `npm run build`. Debe compilar **sin errores** y generar la página `dist/areas/<area>/<categoria>/<slug>/index.html`.
+8. **Si tomaste alguna decisión técnica nueva**, actualizá este documento (§13 y las secciones afectadas).
+
+---
+
+## 12. Plantilla completa de entrada
+
+Copiá y adaptá. Reemplazá todos los marcadores entre `< >`.
+
+```markdown
+---
+titulo: "<Título de la entrada>"
+descripcion: "<Resumen de una o dos frases para listados y buscador.>"
+area: "<id-de-area>"
+categoria: "<id-de-categoria>"
+fecha: <AAAA-MM-DD>
+orden: <número>
+nivel: "<principiante|intermedio|avanzado>"
+etiquetas: ["<etiqueta1>", "<etiqueta2>"]
+destacada: false
+---
+
+<div class="banner">
+  <h2>Cómo leer esta entrada</h2>
+  <p>Explicá en una o dos frases qué vas a aprender y cómo conviene leerla. No hace falta memorizar: la meta es entender.</p>
+</div>
+
+<Introducción: una o dos frases cortas que enganchen y expliquen por qué importa el tema.>
+
+## <Primera sección>
+
+<Explicación directa. Introducí el concepto principal.>
+
+**Analogía:** <compará el concepto con algo cotidiano.>
+
+> **Idea clave:** <la idea que querés que quede grabada.>
+
+### <Subsección opcional>
+
+<Detalle, con negritas en los términos importantes.>
+
+## <Siguiente sección>
+
+<Desarrollo. Usá tablas si estás comparando opciones.>
+
+| <Columna A> | <Columna B> |
+| --- | --- |
+| <fila> | <fila> |
+
+## Glosario mínimo
+
+- **<Término>:** <definición breve.>
+
+## Ejercicios para comprobar lo aprendido
+
+Resolvé cada pregunta eligiendo **una sola opción** (A, B o C). Si acertás, aparece la **justificación** para reforzar el porqué.
+
+<div class="quiz">
+  <p class="quiz__pregunta"><strong>1.</strong> <Enunciado de la pregunta>?</p>
+  <div class="quiz__opciones">
+    <button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto"><Opción incorrecta.></span></button>
+    <button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto"><Opción correcta.></span></button>
+    <button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto"><Otra opción incorrecta.></span></button>
+  </div>
+  <p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> <Explicá el porqué.></p>
+</div>
+
+## Para seguir estudiando
+
+<Enlazá el siguiente paso natural dentro del área o categoría.>
+```
+
+---
+
+## 13. Registro histórico de decisiones
+
+> **Cómo usarlo:** agregá **una fila por decisión**, con la fecha (`AAAA-MM-DD`) en que se tomó, y actualizá también la sección temática correspondiente de este documento. No borres filas antiguas: el historial es acumulativo.
+>
+> *Las decisiones anteriores a la creación de este documento se registran con fecha de recopilación (2026-12-13); sus fechas originales no quedaron registradas.*
+
+| Fecha | Decisión | Detalle / justificación |
+| --- | --- | --- |
+| 2026-12-13 | **Stack: Astro + Content Collections + Markdown** | Sitio estático de estudio, contenido en Markdown validado con Zod. Sin backend. |
+| 2026-12-13 | **Taxonomía de dos niveles (Área → Categoría → Entrada)** | Fuente de verdad en `src/data/taxonomia.ts`. Áreas iniciales: `desarrollo-web` (#3b82f6) y `concursos-publicos` (#10b981). |
+| 2026-12-13 | **Esquema de frontmatter** | Campos y defaults definidos en `src/content.config.ts` (ver §5). |
+| 2026-12-13 | **Ruta de entradas con área y categoría en la URL** | Se pasó de `/entradas/<id>/` a `/areas/<area>/<categoria>/<id>/` mediante `areas/[area]/[categoria]/[entrada].astro`. Se eliminó la ruta antigua. Enlaces vía helper `urlDeEntrada`. |
+| 2026-12-13 | **Orden de entradas** | `orden` ascendente y, a igual orden, `fecha` descendente. `destacada` no incide en el orden (se corrigió el comentario del helper para que coincida). |
+| 2026-12-13 | **Layout de dos columnas con sidebar sticky** | `DocLayout` + `.contenedor--docs`; en móvil colapsa a una columna (≤ 900px). |
+| 2026-12-13 | **Buscador global** | Página `/buscar`: índice generado en build + filtrado client-side, normalización sin tildes, lógica AND, resaltado, `?q=`, atajos `/` y `Esc`, `aria-live`. |
+| 2026-12-13 | **Buscador dentro de la entrada** | En el sidebar (sticky), con `TreeWalker` sobre `.prosa`, resaltado de coincidencias y navegación anterior/siguiente. |
+| 2026-12-13 | **Tema claro/oscuro** | `data-theme` en `<html>` + `localStorage`. |
+| 2026-12-13 | **Estilo didáctico "como un libro"** | Banner de apertura, analogías, ideas clave, tablas, glosario y ejercicios tipo quiz (ver §8). |
+| 2026-12-13 | **Creación de este documento** | `docs/CONTEXTO-PROYECTO.md` como fuente de contexto para futuras IA, con la obligación de mantenerse actualizado. |
+
+---
+
+## 14. Mantenimiento de este documento
+
+- **Actualizá las secciones temáticas** (§2–§12) cuando cambie una decisión vigente.
+- **Agregá una fila fechada** en §13 por cada decisión nueva.
+- Si una decisión **reemplaza** a otra, dejá la antigua en el historial y anotá que quedó obsoleta (no la borres).
+- **Ante cualquier duda no cubierta aquí, preguntá al usuario antes de actuar.**
