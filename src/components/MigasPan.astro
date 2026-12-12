@@ -9,10 +9,12 @@ interface Props {
 }
 
 const { items } = Astro.props;
+// Prefijo de despliegue (base) para el enlace al inicio.
+const base = import.meta.env.BASE_URL;
 ---
 
 <nav class="migas" aria-label="Ruta de navegación">
-  <a href="/">Inicio</a>
+  <a href={base}>Inicio</a>
   {
     items.map((item, indice) => (
       <>

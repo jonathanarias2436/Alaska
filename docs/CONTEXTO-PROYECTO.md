@@ -4,8 +4,9 @@
 >
 > **Reglas de comportamiento obligatorias:**
 > 1. **No asumas decisiones.** Si algo no está especificado aquí o te genera dudas, **preguntale al usuario** antes de implementar. No inventes taxonomías, estilos ni convenciones nuevas por cuenta propia.
-> 2. **Mantené este documento actualizado.** Cada vez que el usuario y vos tomen una **decisión técnica** (nueva ruta, nuevo componente, cambio de esquema, nueva convención, cambio de estilo, etc.), agregá una fila al [Registro histórico de decisiones](#registro-histórico-de-decisiones) con la fecha y el detalle, y actualizá las secciones correspondientes de este mismo archivo.
+> 2. **Mantené este documento actualizado.** Cada vez que el usuario y vos tomen una **decisión técnica** (nueva ruta, nuevo componente, cambio de esquema, nueva convención, cambio de estilo, etc.), agregá una fila al [Registro histórico de decisiones](#14-registro-histórico-de-decisiones) con la fecha y el detalle, y actualizá las secciones correspondientes de este mismo archivo.
 > 3. **Toda decisión queda fechada.** El objetivo es que cualquier IA futura entienda *qué* se decidió, *cuándo* y *por qué*, sin tener que reconstruirlo.
+> 4. **Nunca gestiones Git.** No ejecutes `git commit` ni `git push` (ni crees commits). El usuario gestiona el control de versiones manualmente. Podés sugerir los comandos o dejar los cambios listos en los archivos, pero la acción de commitear/publicar la hace él.
 
 ---
 
@@ -29,12 +30,14 @@
 | Resaltado de código | **Shiki**, tema `github-dark`, `wrap: true` |
 | Autenticación / backend | **Ninguno** (sitio 100 % estático, sin servidor) |
 | Salida del build | Páginas HTML estáticas + JS *client-side* solo para interactividad (buscadores, tema, quiz) |
+| Despliegue | **GitHub Pages** como *página de proyecto* (`https://jonathanarias2436.github.io/Alaska/`) vía **GitHub Actions**; requiere `base: '/Alaska/'` |
 
 **Configuración relevante** — [astro.config.mjs](file:///c:/PROYECTOS/alaska/astro.config.mjs):
 
 ```js
 export default defineConfig({
-  site: 'https://alaska.local',
+  site: 'https://jonathanarias2436.github.io',
+  base: '/Alaska/',
   markdown: {
     shikiConfig: { theme: 'github-dark', wrap: true },
   },
@@ -49,6 +52,9 @@ export default defineConfig({
 
 ```text
 alaska/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml              ← despliegue automático a GitHub Pages
 ├── docs/
 │   └── CONTEXTO-PROYECTO.md        ← este documento
 ├── src/
@@ -155,6 +161,8 @@ Las URLs de las entradas siguen la **jerarquía completa** Área → Categoría 
 - `urlDeArea(areaId)` → `/areas/{area}/`
 - `urlDeCategoria(areaId, categoriaId)` → `/areas/{area}/{categoria}/`
 
+> 🌐 **Despliegue con `base`:** en producción (GitHub Pages, *página de proyecto*) el sitio se sirve bajo un subpath, así que las URLs reales llevan el prefijo `/Alaska/` → `https://jonathanarias2436.github.io/Alaska/areas/...`. Los helpers ya anteponen ese prefijo vía `import.meta.env.BASE_URL`, por eso **nunca escribas rutas absolutas a mano**: usá siempre `urlDeEntrada` / `urlDeArea` / `urlDeCategoria` (o `base` en el frontmatter para enlaces como el inicio o `/buscar`).
+
 > ⚠️ **Regla de orden (oficial):** `getEntradas()` ordena por **`orden` ascendente** y, a igual `orden`, por **`fecha` descendente** (la más reciente primero). El campo `destacada` **no interviene en el orden**; es solo informativo/editorial.
 
 > ⚠️ **Las entradas NO deben estar en subcarpetas.** El `id` de una entrada proviene de su ruta dentro de `src/content/entradas/`. La ruta `[entrada].astro` usa **un solo segmento dinámico**, así que si el archivo estuviera en una subcarpeta su `id` contendría `/` y la URL se rompería. **Un archivo plano = una entrada.**
@@ -251,7 +259,7 @@ Principios transversales que toda nueva pantalla/componente debe respetar:
 5. **Decidí `orden`**: menor = aparece antes dentro de la categoría. Usá el siguiente número libre.
 6. **Escribí el cuerpo** siguiendo el estilo de §8 (banner, analogías, ideas clave, tablas, glosario, ejercicios).
 7. **Verificá** con `npm run build`. Debe compilar **sin errores** y generar la página `dist/areas/<area>/<categoria>/<slug>/index.html`.
-8. **Si tomaste alguna decisión técnica nueva**, actualizá este documento (§13 y las secciones afectadas).
+8. **Si tomaste alguna decisión técnica nueva**, actualizá este documento (§14 y las secciones afectadas).
 
 ---
 
@@ -324,7 +332,29 @@ Resolvé cada pregunta eligiendo **una sola opción** (A, B o C). Si acertás, a
 
 ---
 
-## 13. Registro histórico de decisiones
+## 13. Despliegue (GitHub Pages)
+
+El sitio se publica en **GitHub Pages** como **página de proyecto**, en:
+
+**https://jonathanarias2436.github.io/Alaska/**
+
+Repositorio: `https://github.com/jonathanarias2436/Alaska` (rama `main`).
+
+- **Configuración de Astro** ([astro.config.mjs](file:///c:/PROYECTOS/alaska/astro.config.mjs)): `site: 'https://jonathanarias2436.github.io'` y `base: '/Alaska/'`.
+- **Automatización:** [.github/workflows/deploy.yml](file:///c:/PROYECTOS/alaska/.github/workflows/deploy.yml) usa `withastro/action@v3` (build + subida del artefacto) y `actions/deploy-pages@v4` (publicación). Se ejecuta en cada push a `main` y también a mano (`workflow_dispatch`).
+- **Requisito en GitHub:** en el repo → *Settings → Pages → Build and deployment → Source* debe estar en **GitHub Actions**.
+
+> ⚠️ **Clave por ser página de proyecto:** como el sitio se sirve bajo `/Alaska/`, **todo enlace interno debe incluir el `base`**. No escribas nunca `href="/algo"` a mano:
+> - Usá los helpers `urlDeEntrada` / `urlDeArea` / `urlDeCategoria` (ya anteponen `import.meta.env.BASE_URL`).
+> - Para enlaces sueltos (inicio, `/buscar`), leé `const base = import.meta.env.BASE_URL` en el frontmatter del componente y usá `href={base}` o `href={`${base}buscar/`}`.
+>
+> Si en el futuro se pasa a página de usuario (`<usuario>.github.io`) o a dominio propio, hay que **quitar** `base` (dejarlo en `/`); los helpers siguen funcionando porque `BASE_URL` sería `/`.
+
+> 💡 **Verificar con `base` localmente:** `npm run build` genera `dist/` con las rutas ya prefijadas; `npm run preview` sirve ese resultado respetando el `base`.
+
+---
+
+## 14. Registro histórico de decisiones
 
 > **Cómo usarlo:** agregá **una fila por decisión**, con la fecha (`AAAA-MM-DD`) en que se tomó, y actualizá también la sección temática correspondiente de este documento. No borres filas antiguas: el historial es acumulativo.
 >
@@ -343,12 +373,14 @@ Resolvé cada pregunta eligiendo **una sola opción** (A, B o C). Si acertás, a
 | 2026-12-13 | **Tema claro/oscuro** | `data-theme` en `<html>` + `localStorage`. |
 | 2026-12-13 | **Estilo didáctico "como un libro"** | Banner de apertura, analogías, ideas clave, tablas, glosario y ejercicios tipo quiz (ver §8). |
 | 2026-12-13 | **Creación de este documento** | `docs/CONTEXTO-PROYECTO.md` como fuente de contexto para futuras IA, con la obligación de mantenerse actualizado. |
+| 2026-12-13 | **Despliegue en GitHub Pages (página de proyecto)** | `site: 'https://jonathanarias2436.github.io'` y `base: '/Alaska/'` en `astro.config.mjs`. Los enlaces internos se hicieron conscientes del `base` vía `import.meta.env.BASE_URL` (`contenido.ts`, `Header.astro`, `MigasPan.astro`). |
+| 2026-12-13 | **Automatización de despliegue** | Workflow `.github/workflows/deploy.yml` con `withastro/action@v3` (build + artefacto) y `actions/deploy-pages@v4` (publicación); se dispara con push a `main` y `workflow_dispatch`. |
 
 ---
 
-## 14. Mantenimiento de este documento
+## 15. Mantenimiento de este documento
 
-- **Actualizá las secciones temáticas** (§2–§12) cuando cambie una decisión vigente.
-- **Agregá una fila fechada** en §13 por cada decisión nueva.
+- **Actualizá las secciones temáticas** (§2–§13) cuando cambie una decisión vigente.
+- **Agregá una fila fechada** en §14 por cada decisión nueva.
 - Si una decisión **reemplaza** a otra, dejá la antigua en el historial y anotá que quedó obsoleta (no la borres).
 - **Ante cualquier duda no cubierta aquí, preguntá al usuario antes de actuar.**

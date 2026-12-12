@@ -37,16 +37,20 @@ export function categoriasConEntradas(entradas: Entrada[], areaId: string): Cate
     .filter((grupo) => grupo.entradas.length > 0);
 }
 
+// Prefijo de despliegue (base). En GitHub Pages como página de proyecto el sitio
+// se sirve bajo un subpath (/Alaska/), así que todas las URLs internas lo incluyen.
+const BASE = import.meta.env.BASE_URL;
+
 export function urlDeEntrada(entrada: Entrada): string {
-  return `/areas/${entrada.data.area}/${entrada.data.categoria}/${entrada.id}/`;
+  return `${BASE}areas/${entrada.data.area}/${entrada.data.categoria}/${entrada.id}/`;
 }
 
 export function urlDeArea(areaId: string): string {
-  return `/areas/${areaId}/`;
+  return `${BASE}areas/${areaId}/`;
 }
 
 export function urlDeCategoria(areaId: string, categoriaId: string): string {
-  return `/areas/${areaId}/${categoriaId}/`;
+  return `${BASE}areas/${areaId}/${categoriaId}/`;
 }
 
 const formateador = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' });
