@@ -215,15 +215,11 @@ a:hover {
 }
 
 .marca__logo {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--acento), var(--acento-2));
-  color: #fff;
-  font-weight: 800;
-  font-size: 1.05rem;
+  object-fit: cover;
   box-shadow: 0 4px 12px color-mix(in srgb, var(--acento) 35%, transparent);
 }
 

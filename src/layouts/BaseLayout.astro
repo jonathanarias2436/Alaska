@@ -20,8 +20,11 @@ const {
 const colorArea = areas.find((area) => area.id === areaActiva)?.color ?? '#2563eb';
 
 const tituloCompleto = titulo === 'Alaska' ? titulo : `${titulo} · Alaska`;
-const favicon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E";
+// Icono de la aplicación (favicon), recortado en círculo con esquinas
+// transparentes para que en la pestaña del navegador no se vea cuadrado.
+// El archivo vive en `public/` y se referencia con BASE_URL para que resuelva
+// tanto con la base /Alaska/ (GitHub Pages) como con / (app Android).
+const favicon = `${import.meta.env.BASE_URL}favicon.png`;
 ---
 
 <!doctype html>
