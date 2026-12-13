@@ -1,0 +1,168 @@
+﻿RAZONAMIENTO ANALITICO, CATEGORIAL Y REGISTRO
+	Su jefe le pide redactar un memorando para un funcionario que ha incumplido una tarea. ¿Cuál de las siguientes frases es la más adecuada para un tono institucional y respetuoso?
+	"De acuerdo con el plan de trabajo, el informe debía entregarse el día de ayer. Le solicitamos presentarlo a la mayor brevedad."
+	"Usted falló en su deber de entregar el informe a tiempo, lo cual es inaceptable."
+	"Es obvio que usted no leyó el manual, por eso le recordamos su obligación..."
+	Usted debe transcribir una lista de cédulas. El original dice "80.123.456". ¿Cuál de las siguientes transcripciones tiene un error de digitación?
+	80.123.456
+	80.132.456
+	80123456
+	Usted debe escribir un informe. ¿Cuál de las siguientes oraciones tiene un error de concordancia?
+	El grupo de ciudadanos, pese a las advertencias, entraron a la fuerza.
+	El análisis de los datos y la revisión de los expedientes son necesarios.
+	La mayoría de los funcionarios asistió a la capacitación.
+	Todos los funcionarios de la Oficina A son Abogados. Todos los Abogados deben tener tarjeta profesional. Ana es funcionaria de la Oficina A. ¿Qué se puede concluir?
+Todos los que tienen tarjeta profesional trabajan en la Oficina A.
+Ana tiene tarjeta profesional.
+Ana no es abogada.
+	Su jefe le da dos hojas de Excel (Ventas Enero y Ventas Febrero) y le pide consolidar el total de ventas del vendedor "Juan Pérez". En Enero vendió 1.500.000 y en Febrero vendió 1.200.000. ¿Cuál es el valor consolidado?
+	$1.500.000
+	$2.700.000
+	$300.000
+	¿Cuál de las siguientes frases presenta un error de "dequeísmo"?
+El informe del que le hablé está listo.
+Pienso de que el presupuesto no va a alcanzar.
+Estoy seguro de que el plazo se cumple mañana.
+	Al registrar un nuevo proveedor, el sistema le pide el "Tipo de Identificación". El proveedor es una empresa. ¿Qué error de registro sería el más común?
+	Registrar el nombre del Representante Legal.
+	Registrar el NIT del proveedor.
+	Registrar el NIT en el campo "Cédula de Ciudadanía".
+	Algunos contratos de obra requieren Póliza. Ningún contrato de Prestación de Servicios requiere Póliza. ¿Qué se puede concluir?
+Si un contrato es de Prestación de Servicios, no requiere Póliza.
+Si un contrato requiere Póliza, seguro es de Obra.
+Todos los contratos de obra requieren Póliza.
+	Usted está consolidando dos listas de asistencia. En la Lista 1 está "Ana Pérez" y en la Lista 2 está "Ana Pérez". ¿Cuántas personas únicas hay?
+	Dos.
+	Cero.
+	Una.
+	(Situación opuesta) ¿Cuál de las siguientes frases presenta un error de "queísmo"?
+	Me alegro que hayas venido.
+	No tengo dudas de que lo lograremos.
+	El jefe dijo que la reunión se cancela.
+		Usted está redactando un manual y quiere evitar ambigüedades. ¿Cuál de las siguientes frases es ambigua?
+	El Secretario de Hacienda habló con el Tesorero sobre su problema de flujo de caja.
+	El Tesorero le informó al Secretario sobre el problema de flujo de caja.
+	El Secretario de Hacienda tiene un problema de flujo de caja, y habló de eso con el Tesorero.
+	Los cargos de Nivel Directivo requieren posgrado. Los cargos de Nivel Asistencial no requieren experiencia. Juan es Nivel Directivo y Pedro es Nivel Asistencial.
+	Juan requiere posgrado y Pedro no requiere experiencia.
+	Juan y Pedro requieren posgrado.
+	Juan no requiere experiencia y Pedro tiene posgrado.
+	Usted debe consolidar las ventas de una tabla. El jefe le pide el total solo de la ciudad de "Medellín".
+	Sumar la columna de ventas, pero filtrando primero por "Medellín".
+	Sumar toda la columna de ventas.
+	Contar cuántas veces aparece "Medellín".
+	¿Cuál de las siguientes oraciones utiliza incorrectamente un gerundio?
+	El funcionario llegó a la oficina, sentándose en su escritorio inmediatamente.
+	Estamos trabajando para mejorar el servicio.
+	Habiendo estudiado el caso, el comité tomó una decisión.
+	Al revisar un registro, usted nota que la "Fecha de Ingreso" es "10/05/2023" y la "Fecha de Retiro" es "05/01/2023". ¿Qué tipo de error es este?
+	Error de consistencia lógica.
+	Error de formato.
+	Error de digitación.
+	Usted debe redactar una circular dirigida a todos los Jefes de Oficina. ¿Cuál es el uso correcto de la coma vocativa?
+	Jefes de Oficina, les recordamos que el plazo vence mañana.
+	El informe Jefes de Oficina, debe entregarse hoy.
+	Se informa a todos los Jefes de Oficina, que la reunión es el viernes.
+	Usted recibe un archivo de EE.UU. con la fecha "05/10/2024". En Colombia, usted lo registra como 5 de Octubre. El sistema lo rechaza. ¿Cuál es el error más probable?
+	El año 2024 no ha terminado.
+	El sistema no acepta barras (/).
+	El formato de EE.UU. es MM/DD/AAAA (10 de Mayo), y usted lo registró como DD/MM/AAAA.
+	(Situación: Clasificación de PQR) Categorías: Petición (Solicitud de info), Queja (Mala atención), Reclamo (Falla en el servicio). Un usuario escribe: "El funcionario de la ventanilla 3 me trató mal". ¿Dónde se registra?
+	Reclamo
+	Petición
+	Queja
+	Su jefe le pide ser más "conciso" en un informe. ¿Cuál es la mejor re-redacción para la frase "El propósito de este documento es el de informar sobre..."?
+	"El documento en cuestión tiene el objetivo fundamental de informar sobre..."
+	"Tenga usted en cuenta que este documento informa sobre..."
+	"Este documento informa sobre..."
+	Usted debe transcribir el apellido "García" de un formulario físico. ¿Cuál de las siguientes opciones sería un error de precisión en el registro?
+"GARCÍA (en mayúsculas).
+García (con tilde).
+Garcia (sin tilde).
+	(Misma situación PQR) Un usuario escribe: "Pagué el impuesto predial y aún aparezco como moroso en el sistema". ¿Dónde se registra?
+	Queja
+	Petición
+	Reclamo
+	Su jefe le pide el promedio de edad de 3 empleados: Luis (20 años), Ana (30 años), y Carlos (40 años). ¿Cuál es el dato consolidado (promedio)?
+	40 años.
+	90 años.
+	30 años.
+	En un informe, debe conectar dos ideas: 1) El proyecto tiene riesgos. 2) Se debe ejecutar. ¿Qué conector lógico es el adecuado?
+	El proyecto tiene riesgos; sin embargo, se debe ejecutar. (Contraste/Adversativo)
+	El proyecto tiene riesgos; por lo tanto, se debe ejecutar. (Causa-Efecto)
+	El proyecto tiene riesgos; es decir, se debe ejecutar. (Aclaración)
+	Si los Archivos de Gestión son A, los Archivos Centrales son B, y los Archivos Históricos son C. ¿Cuál es el ciclo de vida correcto?
+	C → B → A
+	A → B → C
+	B → A → C
+	¿Qué elemento NO pertenece al grupo de "Principios de la Función Administrativa (Art. 209 C.P.)"?
+	Celeridad
+	Rentabilidad
+	Moralidad
+	
+	
+	
+	
+	
+	
+
+
+
+
+RESPUESTAS
+A
+La opción A es la única que mantiene un tono formal e impersonal. Describe el hecho (el retraso) sin emitir juicios de valor personales ("obvio", "falló", "inaceptable"), y se centra en la solución.
+B
+Explicación: Hubo un error de transposición en el segundo grupo de números (132 en lugar de 123). Esta pregunta mide la atención al detalle.
+A
+El sujeto de la oración es "El grupo" (singular). Por lo tanto, el verbo debe ser singular: "El grupo... entró a la fuerza". Las opciones A (sujeto compuesto) y B (sujeto colectivo) son correctas.
+4.  B
+Es un silogismo. Si Ana está en la Oficina A, entonces es Abogada (Regla 1). Si es Abogada, debe tener tarjeta profesional (Regla 2).
+5.  B
+Consolidar implica sumar los valores de ambas fuentes 2.700.000
+6.  B
+El "dequeísmo" es el uso incorrecto de "de que". Uno "piensa algo" (Pienso que...), no "piensa de algo". La B (seguro de algo) y C (hablé de algo) son correctas.
+7.  C
+Es un error de validación de datos. Las empresas (Personas Jurídicas) se identifican con NIT, no con Cédula (Personas Naturales). Poner el NIT en el campo CC es un error de registro.
+8.  A
+La Regla 2 ("Ningún... Servicios requiere Póliza") es una exclusión absoluta. La A es falsa (la regla dice "Algunos"). La B es falsa (podría ser otro tipo de contrato no mencionado).
+9.  C
+Al consolidar datos, se deben identificar y eliminar duplicados. "Ana Pérez" es la misma persona, por lo que solo cuenta una vez.
+
+
+10. A
+El "queísmo" es la omisión indebida de la preposición "de". Uno "se alegra de algo". Lo correcto es: "Me alegro de que hayas venido". La B (dijo algo) es correcta.
+11. A
+Es ambigua porque "su problema" no deja claro si el problema es del Secretario o del Tesorero. Las opciones B y C aclaran la situación.
+12. A
+Es una aplicación directa de las reglas a las categorías. Juan (Directivo), Requiere posgrado. Pedro (Asistencial), No requiere experiencia.
+13. A
+La consolidación por criterio (en este caso, la ciudad) requiere filtrar los datos antes de aplicar la operación matemática (Suma).
+14. A
+Se usa un "gerundio de posterioridad". El funcionario llegó y luego se sentó. El gerundio no debe indicar una acción posterior a la del verbo principal. Lo correcto sería: "Llegó... y se sentó".
+15. A
+Explicación: Los datos son lógicamente inconsistentes. La fecha de retiro no puede ser anterior a la fecha de ingreso.
+16. A
+La coma vocativa se usa para separar al interlocutor (a quien nos dirigimos) del resto de la oración. En la opción B, "Jefes de Oficina" es el vocativo. La A y la C la usan incorrectamente.
+17. C
+Es un error común de consolidación de datos internacionales. El formato de fecha anglosajón (MM/DD) es diferente al latino (DD/MM).
+18. C
+El evento se ajusta a la definición de la categoría "Queja" (Mala atención).
+19. C
+La concisión busca eliminar palabras innecesarias. "El propósito es informar" se reduce a "informar".
+20. C
+Omitir caracteres diacríticos (tildes) es un error de precisión en el registro de datos, que puede afectar las búsquedas y la consolidación.
+21. C
+El evento se ajusta a la definición de "Reclamo" (Falla en el servicio o producto).
+22. C
+El promedio se calcula sumando los valores (20 + 30 + 40) y dividiendo por el número de registros (90 / 3) = 30
+23. A
+Las ideas son opuestas. El riesgo (negativo) se contrasta con la necesidad de ejecución (positivo). "Sin embargo" es el conector adversativo correcto.
+24. B
+El ciclo de vida documental establece que los documentos nacen en Gestión (A, oficina), se transfieren al Central (B, consulta esporádica) y finalmente al Histórico (C, conservación).
+25. B
+La categoría son los principios del Art. 209 (Igualdad, Moralidad, Eficacia, Economía, Celeridad, Imparcialidad, Publicidad). "Rentabilidad" es un principio empresarial, no de la función administrativa.
+	
+	
+
+

@@ -115,6 +115,36 @@ export const areas: Area[] = [
         nombre: 'Actualidades',
         descripcion: 'Hechos relevantes y contexto para las pruebas de conocimiento general.',
       },
+      {
+        id: 'tributario',
+        nombre: 'Tributario y aduanero',
+        descripcion: 'Impuestos nacionales, departamentales y municipales, obligaciones tributarias y control aduanero (DIAN).',
+      },
+      {
+        id: 'cobro-coactivo',
+        nombre: 'Embargos, secuestros y títulos ejecutivos',
+        descripcion: 'Ejecución y cobro coactivo: embargos, bienes inembargables, secuestro y títulos ejecutivos (Ley 1564 de 2012).',
+      },
+      {
+        id: 'gestion-publica',
+        nombre: 'Gestión pública',
+        descripcion: 'Modelos y sistemas de gestión del Estado: MIPG, FURAG, SIGEP II y SUIT.',
+      },
+      {
+        id: 'gestion-documental',
+        nombre: 'Gestión documental',
+        descripcion: 'Gestión documental y función archivística: Archivo General de la Nación (Acuerdo 001 de 2024).',
+      },
+      {
+        id: 'comportamental',
+        nombre: 'Comportamental',
+        descripcion: 'Pruebas comportamentales: competencias y comportamientos esperados del servidor público.',
+      },
+      {
+        id: 'simulacros',
+        nombre: 'Simulacros',
+        descripcion: 'Pruebas de práctica por tema, con preguntas y justificación, para medir lo aprendido.',
+      },
     ],
   },
 ];

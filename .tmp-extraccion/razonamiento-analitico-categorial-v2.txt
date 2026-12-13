@@ -1,0 +1,155 @@
+﻿RAZONAMIENTO ANALITICO, CATEGORIAL Y REGISTRO
+	¿Cuál de las siguientes frases está redactada en voz pasiva?
+	El Tesorero realizó el pago de la factura.
+	El pago de la factura fue realizado por el Tesorero.
+	El pago de la factura se retrasó.
+	¿Qué elemento NO pertenece al grupo? Licitación Pública, Selección Abreviada, Concurso de Méritos, Urgencia Manifiesta.
+	Licitación Pública
+	Selección Abreviada
+	Urgencia Manifiesta
+	Usted debe verificar la Factura 123. ¿Contra qué documento debe cruzarla para asegurar que el valor y los ítems cobrados fueron los autorizados?
+	Contra la factura anterior (122).
+	Contra la Orden de Compra (o Contrato) correspondiente.
+	Contra la cédula del proveedor.
+	Su jefe le pide escribir un correo electrónico al Gerente de otra entidad para solicitar una reunión. ¿Cuál es el cierre más profesional?
+	"Avísame si puedes. ¡Gracias!"
+	"Quedo atento a la confirmación de su disponibilidad. Cordial saludo,"
+	"Se le ordena confirmar la reunión antes del viernes."
+	Al transcribir un formulario, usted se salta el campo "Barrio" porque el usuario no lo llenó. ¿Qué tipo de error de registro es este?
+	Error de formato.
+	Error de omisión (integridad de los datos).
+	Error de digitación.
+									(Clasificación	Presupuestal)	¿Qué	rubro	NO	pertenece	a	"Gastos	de Funcionamiento"?
+	Servicios Personales (Salarios).
+	Gastos Generales (Papelería).
+	Construcción de un puente (Inversión).
+	¿Cuál de las siguientes oraciones evita la redundancia (pleonasmo)?
+Es un hecho fáctico que el contrato se firmó ayer.
+Se debe adjuntar al correo el anexo con los resultados.
+El funcionario debe subir arriba, a la oficina del Gerente.
+	Usted consolida una encuesta. 10 personas respondieron "Bueno", 5 respondieron "Malo", y 5 respondieron "Bueno". ¿Cuál es el resultado consolidado?
+	15 Bueno, 5 Malo.
+	10 Bueno, 10 Malo.
+	10 Bueno, 5 Malo.
+	(Categoría: Fases del Presupuesto) ¿Cuál es el orden correcto? 1. Ejecución, 2. Aprobación, 3. Programación, 4. Control.
+	2, 3, 4, 1
+	1, 2, 3, 4
+	3, 2, 1, 4
+	En un informe técnico, ¿qué tipo de lenguaje debe predominar?
+	Lenguaje figurado, usando metáforas y símiles para hacerlo más ameno.
+	Lenguaje objetivo, preciso y denotativo, basado en datos y hechos.
+	Lenguaje subjetivo, usando adjetivos como "pésimo", "excelente" o "terrible".
+		Un grupo de empleados está formado por Ingenieros (I), Abogados (A) y Contadores (C). Reglas: (I) y (A) trabajan en Planeación. (C) trabaja en Hacienda. (A) y (C) deben usar corbata. ¿Qué se puede afirmar de un Abogado?
+	Trabaja en Planeación y debe usar corbata.
+	Trabaja en Planeación y no debe usar corbata.
+	Trabaja en Hacienda y no usa corbata.
+	Usted está transcribiendo un audio de una reunión. El Gerente dijo: "El plazo no puede exceder los 15 días". Usted escribe: "El plazo debe ser de 50 días". ¿Qué tipo de error es?
+	Error de gramática.
+	Error de transcripción (atención auditiva).
+	Error de formato.
+	¿Cuál es el uso correcto del punto y coma (;) en la siguiente enumeración?
+	Asistieron: Ana Pérez, Gerente, Juan Valdés, Tesorero, y Sara Mesa, Jefe de Planeación.
+	Asistieron Ana Pérez, Gerente; Juan Valdés, Tesorero; y Sara Mesa, Jefe de Planeación.
+	Asistieron: Ana Pérez; Gerente; Juan Valdés; Tesorero; y Sara Mesa; Jefe de Planeación.
+	(Categoría: Tipos de Actos Administrativos) ¿Qué elemento NO pertenece al grupo? Resolución, Decreto, Circular, Entrevista.
+	Entrevista
+	Circular
+	Decreto
+	Usted debe registrar un proyecto con el código "100-01". El sistema le informa que el código "100" (proyecto padre) no existe. ¿Qué debe hacer?
+	Registrarlo como "10001" para que el sistema lo acepte.
+	Verificar la jerarquía y registrar primero el proyecto padre "100".
+	Ignorar el error y forzar el guardado.
+	Su jefe le pide "darle la vuelta" a una frase negativa. ¿Cuál es la mejor alternativa para "Usted no entregó los documentos requeridos"?
+	"Fue un error de su parte no entregar los documentos requeridos."
+	"Usted olvidó entregar los documentos requeridos."
+	"Los documentos requeridos no fueron recibidos en el plazo."
+	(Categoría: Ofimática) ¿Qué programa NO pertenece a la suite de Microsoft Office?
+Acrobat
+Excel
+PowerPoint
+	Al revisar una base de datos de personal, usted encuentra un registro: Empleado: "Juan". Estado: "Activo". Fecha de Retiro: "15/01/2023". ¿Qué acción debe tomar?
+	Reportar la inconsistencia (El estado "Activo" contradice la Fecha de Retiro).
+	Borrar el registro.
+	No hacer nada, los datos son correctos.
+	En la frase "Se debe hacer un informe", ¿qué verbo (más preciso) debería reemplazar a "hacer"?
+	Practicar
+	Elaborar (o redactar/preparar)
+	Ejecutar
+	¿Qué elemento NO pertenece al grupo? Sumar, Restar, Promedio, Filtrar.
+Restar
+Promedio
+Filtrar
+	Al redactar un correo, usted escribe: "El informe tiene 100 páginas, el informe es sobre el presupuesto, el informe debe ser aprobado". ¿Qué error está cometiendo?
+	Cacofonía (repetición excesiva del mismo sonido o palabra).
+	Error de concordancia.
+	Error de puntuación.
+	Un usuario cambia su dirección. Usted actualiza la dirección en el sistema de facturación, pero olvida actualizarla en el sistema de correspondencia. ¿Qué error de registro cometió?
+	Error de digitación.
+	Error de redundancia (datos en dos lugares).
+	Error de actualización (falta de sincronización).
+	(Categoría: Jerarquía Normativa) Ordene de mayor a menor jerarquía: 1. Ley, 2. Constitución, 3. Decreto Reglamentario.
+	3, 1, 2
+	1, 2, 3
+	2, 1, 3
+	¿Cuál es la estructura lógica básica de un informe o documento oficial?
+	Conclusión, Anexos, Introducción.
+	Introducción (qué se hizo), Desarrollo (hallazgos) y Conclusión (qué se determinó).
+	Desarrollo, Conclusión, Recomendaciones, Introducción.
+	Un formulario pide calificar el servicio de 1 a 5. Un funcionario, por error, registra un 6. ¿Qué tipo de control de registro falló?
+	Control de formato (ambos son números).
+	Control de duplicados.
+	Control de rango (Validación).
+RESPUESTAS
+B
+La voz pasiva se construye con "Ser + Participio + por" (fue realizado por...). El sujeto (El pago) recibe la acción, en lugar de ejecutarla (como en la A, Voz Activa)
+C
+La categoría es "Modalidades de Selección" (Ley 1150). La Urgencia Manifiesta es una causal de "Contratación Directa", no una modalidad de selección en sí misma.
+B
+La consolidación de datos en pagos implica verificar (cruzar) que la factura (lo cobrado) coincida con la Orden de Compra o Contrato (lo autorizado).
+B
+Mantiene el tono formal ("quedo atento", "su disponibilidad") y la cortesía ("Cordial saludo,"). La A es informal y la C es imperativa e inapropiada.
+B
+Dejar campos vacíos (cuando son requeridos) es un error de omisión que afecta la integridad y completitud de la base de datos.
+C
+La categoría es "Gastos de Funcionamiento". La construcción de un puente es un "Gasto de Inversión" (Decreto 111 de 1996).
+B
+La A es redundante ("subir arriba"). La C es redundante ("hecho fáctico"). La B es correcta, ya que "adjuntar" y "anexo" no significan lo mismo en este contexto.
+A
+Explicación: La consolidación implica agrupar y sumar las categorías idénticas (10 BUENOS + 5 BUENOS = 15 BUENOS).
+C
+El ciclo presupuestal sigue un orden lógico: primero se programa (3), luego se Aprueba (2), se Ejecuta (1) y finalmente se hace Control y Seguimiento (4).
+B
+La redacción de informes públicos (técnicos, jurídicos) debe ser objetiva, evitando juicios de valor y centrándose en hechos verificables.
+A
+Aplicando las reglas a la categoría "Abogado (A)": (A) trabaja en Planeación (Regla 1) y (A) debe usar corbata (Regla 3).
+B
+Es un error grave de transcripción donde se registra un dato completamente diferente al de la fuente original (15 vs 50).
+B
+El punto y coma (;) se usa para separar los elementos de una enumeración cuando esos elementos ya contienen comas (Ana Pérez, Gerente). La opción C es confusa.
+A
+La categoría es "Tipos de Actos Administrativos (documentos)". Una entrevista es una herramienta de selección o comunicación, no un acto administrativo formal.
+B
+Este es un error de integridad referencial. Los datos consolidados deben respetar las jerarquías. No se puede registrar un "hijo" (01) sin que el "padre" (100) exista.
+C
+La opción A utiliza un enfoque impersonal y pasivo. Se enfoca en el hecho (los documentos no están) sin culpar directamente al interlocutor ("Usted no entregó", "Usted olvidó").
+A
+La categoría es "Programas de MS Office". Acrobat (para PDF) pertenece a la empresa Adobe.
+A
+Los datos son inconsistentes. Un empleado "Activo" no puede tener una fecha de retiro en el pasado. Se debe validar cuál de los dos datos es incorrecto.
+B
+En la redacción profesional se debe evitar el abuso de "verbos baúl" (hacer, tener, poner). Los informes se "elaboran", "redactan" o "preparan".
+C
+La categoría es "Operaciones Aritméticas". Filtrar es una acción de organización de datos, no una operación matemática.
+A
+La repetición excesiva de "el informe" (muletilla) dificulta la lectura. Se debe reemplazar por pronombres ("...este es sobre el presupuesto y debe ser aprobado").
+C
+Cuando los datos están duplicados (redundancia), se produce un error de actualización si no se modifican en todas las fuentes, generando inconsistencia.
+C
+Explicación: Según la pirámide de Kelsen, la Constitución (2) está por encima de la Ley (1), y la Ley está por encima del Decreto Reglamentario (3).
+B
+La estructura deductiva (Introducción, Desarrollo, Conclusión) es la estándar para garantizar la claridad en la comunicación escrita.
+C
+Se debe implementar una regla de validación de datos que restrinja la entrada a un rango específico (1 a 5). Registrar un 6 viola esa regla.
+
+
+

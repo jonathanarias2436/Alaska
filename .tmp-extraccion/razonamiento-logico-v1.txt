@@ -1,0 +1,225 @@
+﻿RAZONAMIENTO LÓGICO
+	Mira esta serie: 21, 9, 21, 11, 21, 13, 21, ... ¿Qué número debería venir después?
+	14
+	15
+	21
+	23
+	Mira esta serie: 2, 6, 18, 54, ... ¿Qué número debería venir después?
+	108
+	148
+	162
+	216
+	¿Qué número debería ser el siguiente? 9 16 23 30 37 44 51 ...
+	59 66
+	56 62
+	58 66
+	58 65
+	¿Qué número debería ser el siguiente? 21 25 18 29 33 18 …
+	43 18
+	41 44
+	37 18
+	37 41
+	¿Qué número debería ser el siguiente? 7 9 66 12 14 66 17 ...
+	19 66
+	66 19
+	19 22
+	20 66
+	¿Qué número debería ser el siguiente? 11 14 14 17 17 20 20 ...
+	23 23
+	23 26
+	21 24
+	24 24
+	Mira esta serie: 8, 43, 11, 41,   , 39, 17, ... ¿Qué número debe llenar el espacio en blanco?
+	8
+	14
+	43
+	44
+	Mira esta serie: XXIV, XX,   , XII, VIII, ... ¿Qué número debe llenar el espacio en blanco?
+	XXIII
+	XIII
+	XVI
+	IV
+		B2CD, 	, BCD4, B5CD, BC6D. Elegir la respuesta correcta:
+	B2C2D
+	BC3D
+	B2C3D
+	BCD7
+	¿Cuál es el número equivocado en esta serie: 105, 85, 60, 30, 0, - 45, - 90?
+105
+60
+0
+-45
+RAZONAMIENTO ANALÍTICO
+	Elige la respuesta correcta:
+
+
+(1)
+(2)
+(3)
+(4)
+	Elige la respuesta correcta:
+
+
+(1)
+(2)
+(3)
+(4)
+	Encuentra la figura alternativa que contiene la figura (X) como parte.
+
+
+	(1)
+	(2)
+	(3)
+	(4)
+	¿Cuál es el elemento que falta?
+
+
+(1)
+(2)
+(3)
+(4)
+	Encuentra la parte que falta:
+
+
+	(1)
+	(2)
+	(3)
+	(4)
+	¿Cuál de las siguientes imágenes no es una réplica de la imagen de la izquierda en el diagrama anterior?
+
+
+	A, B y C
+	A, C y D
+	B, C y D
+	A, B y D
+	¿Qué número está en la cara opuesta al 6?
+
+
+4
+1
+2
+3
+	Descubre el número que hay dentro de todas las figuras.
+
+
+	2
+	5
+	9
+	No existe ese número
+	¿Cuál sustituirá al signo de interrogación?
+
+
+2
+4
+6
+8
+	Agrupa las figuras dadas en tres clases usando cada figura solo una vez.
+
+
+7,8,9; 2,4,3; 1,5,6
+1,3,2; 4,5,7; 6,8,9
+1,6,8; 3,4,7; 2,5,9
+1,6,9; 3,4,7; 2,5,8
+	Selecciona la alternativa que representa tres de las cinco figuras alternativas que al encajarlas formarían un cuadrado completo.
+
+
+	(1)(2)(3)
+	(1)(3)(4)
+	(2)(3)(5)
+	(3)(4)(5)
+	Descubre cuál de las figuras (1), (2), (3) y (4) se puede formar a partir de las piezas que aparecen en la figura (X).
+
+
+	(1)
+	(2)
+	(3)
+	(4)
+	Elige el conjunto de figuras que sigue la regla dada. Regla: las figuras cerradas se vuelven cada vez más abiertas y las figuras abiertas se vuelven cada vez más cerradas.
+
+
+	(1)
+	(2)
+	(3)
+	(4)
+	Elija una figura que se parezca más a la forma desplegada de la Figura (Z)
+
+
+	(1)
+	(2)
+	(3)
+	(4)
+	Descubre entre las cuatro alternativas cómo quedaría el patrón cuando se dobla la hoja transparente por la línea de puntos.
+
+
+	(1)
+	(2)
+	(3)
+	(4)
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+RESPUESTAS
+	B. 15
+En esta serie de repeticiones alternas, el número aleatorio 21 se interpola cada dos números en una serie de suma simple que aumenta en 2, comenzando con el número 9.
+	C. 162
+Esta es una serie de multiplicación simple. Cada número es 3 veces más que el número anterior.
+	D. 58 65
+Aquí hay una serie de sumas simples, que comienza con 9 y suma 7.
+	D. 37 41
+Esta es una serie de suma simple con un número aleatorio, 18, interpolado cada tercer número. En la serie, se suma 4 a cada número excepto 18, para llegar al siguiente número.
+	A. 19 66
+Se trata de una serie de suma alterna con repetición, en la que un número aleatorio, 66, se interpola cada tercer número. La serie regular suma 2, luego 3, luego 2, y así sucesivamente, con 66 repetidos después de cada paso de "agregar 2".
+	A. 23 23
+Esta es una serie de sumas simples con repetición. Suma 3 a cada número para llegar al siguiente, lo cual se repite antes de volver a sumar 3.
+	B. 14
+Esta es una serie simple de suma y resta alterna. La primera serie comienza con 8 y suma 3; el segundo comienza con 43 y resta 2.
+	C. XVI
+Esta es una serie de resta simple; cada número es 4 menos que el número anterior.
+	B. BC3D
+Debido a que las letras son iguales, concéntrate en la serie numérica, que es una serie simple de 2, 3, 4, 5, 6, y sigue cada letra en orden.
+	C. 0
+El patrón correcto es - 20, - 25, - 30,..... Entonces, 0 es incorrecto y debe ser reemplazado por (30 - 35), es decir, - 5.
+	D. (4)
+Esta es una serie alterna. Se repiten el primer y tercer segmento. El segundo segmento está simplemente al revés.
+	A. (1)
+El primer segmento va de cinco a tres a uno. El segundo segmento va del uno al tres al cinco. El tercer segmento repite el primer segmento.
+	A. (1)
+
+
+	B. (2)
+Una camiseta es para un par de zapatos lo que una cómoda es para un sofá. La relación muestra a qué grupo pertenece algo. La camiseta y los zapatos son prendas de vestir; el pecho y la tos son muebles.
+	A. (1)
+Una pirámide es un triángulo como un cubo es un cuadrado. Esta relación muestra dimensión. El triángulo muestra una dimensión de la pirámide; el cuadrado es una dimensión del cubo.
+	B. (A, C y D)
+Primero, mira el color de las cajas y su ubicación para determinar cuál es una réplica de la imagen de la izquierda. Encontramos que B es una réplica de la imagen, por lo que B se excluye como respuesta a la pregunta.
+	B. 1
+Como los números 2, 3, 4 y 5 son adyacentes al 6, por lo tanto, el número en la cara opuesta al 6 es 1.
+	A. 2
+Dichos números deben pertenecer a las tres figuras, es decir, círculo, rectángulo y triángulo. Sólo hay un número, es decir, el 2, que pertenece a las tres cifras.
+	C. 6
+(4 x 7) % 4 = 7, y (6 x 2) % 3 = 4. Por lo tanto, (6 x 2) % 2 = 6.
+	D. 1,6,9 ; 3,4,7; 2,5,8
+1, 6, 9, son todos triángulos; 3, 4, 7 son todas figuras de cuatro lados, 2, 5, 8 son todas figuras de cinco lados.
+	B. (1)(3)(4)
+
+
+	A. (1)
+
+
+	B. (2)
+	C. (3)
+	A. (1)
+

@@ -1,0 +1,422 @@
+﻿          SIMULACRO 002 - 2025
+
+
+CASO
+En el desarrollo de sus funciones al interior de la entidad, usted debe conocer los tiempos de respuesta de las PQRSDC, con el fin de manejar efectivamente los tiempos en que se debe dar contestación a las mismas.
+
+		Conforme al caso anterior, con referencia a los términos para contestar las PQRSDC, se debe:
+
+		Identificar que los términos para contestarlas empiezan a contar en la fecha de ingreso a la RNEC.
+		Indicar que los términos para contestarlas empiezan a contar a partir del día en que se radica en el sistema de la RNEC.
+	Conocer que los términos para contestarlas empiezan a contar a partir del día siguiente a la fecha de ingreso a la RNEC.
+
+	Conforme al caso anterior, se recibe una denuncia, razón por la cual se debe:
+
+		Indicar que el tiempo de respuesta al peticionario es de 10 días hábiles siguientes a la recepción.
+		Conocer que el tiempo de respuesta al peticionario es de 15 días hábiles siguientes a la recepción.
+	Identificar que el tiempo de respuesta al peticionario es de 30 días hábiles siguientes a la recepción.
+
+		Conforme al caso anterior, se recibe una petición de otra autoridad del estado, razón por la cual se debe:
+		
+		Indicar que el tiempo de respuesta al peticionario es de 10 días hábiles siguientes a la recepción.
+		Conocer que el tiempo de respuesta al peticionario es de 15 días hábiles siguientes a la recepción.
+	Identificar que el tiempo de respuesta al peticionario es de 30 días hábiles siguientes a la recepción.
+
+		Conforme al caso anterior, se recibe una petición de consulta, razón por la cual se debe:
+		
+		Indicar que el tiempo de respuesta al peticionario es de 10 días hábiles siguientes a la recepción.
+		Conocer que el tiempo de respuesta al peticionario es de 15 días hábiles siguientes a la recepción.
+	Identificar que el tiempo de respuesta al peticionario es de 30 días hábiles siguientes a la recepción.
+        SIMULACRO00 2 - 2025
+
+
+		Conforme al caso anterior, se recibe una petición sobre un informe a congresistas, razón por la cual se debe:
+
+		Indicar que el tiempo de respuesta al peticionario es de 5 días hábiles siguientes a la recepción.
+		Conocer que el tiempo de respuesta al peticionario es de 10 días hábiles siguientes a la recepción.
+	Identificar que el tiempo de respuesta al peticionario es de 15 días hábiles siguientes a la recepción.
+
+CASO
+Usted debe conocer sobre el tratamiento inicial que debe darse a las radicaciones de las PQRSDC que ingresan a la entidad, con el fin de realizar acciones efectivas para su contestación.
+
+		Conforme al caso anterior, al recibir cualquier solicitud de PQRSDC se debe como primera acción:
+
+		Validar si la entidad, la dependencia y usted como servidor público tienen competencia para dar respuesta.
+		Identificar qué tiempo tiene de radicado, con el fin de no superar los tiempos de respuesta.
+	Confrontar con los aplicativos internos, si no existe duplicidad en la petición recibida.
+
+		Conforme al caso anterior, en caso de que se reciba la PQRSDC por la dependencia y funcionario competente, deberá:
+
+	Enviarla al competente en él término de dos (2) días hábiles siguientes a su recepción.
+	Asumirla, tramitarla y responderla en los términos legales.
+	Redireccionarla al área competente.
+
+		Conforme al caso anterior, en caso de que la entidad sea la responsable de dar respuesta, pero la dependencia que recibió la solicitud no sea la competente, se deberá:
+
+	Enviarla al competente en él término de dos (2) días hábiles siguientes a su recepción.
+	Asumirla, tramitarla y responderla en los términos legales.
+	Redireccionarla al área competente.
+	
+00Registraduría 2
+
+
+		Teniendo en cuenta el caso anterior, cuando de manera excepcional un área reciba de otra una solicitud que no es de su competencia, se debe:
+
+	Dar trámite y respuesta en el término restante para el vencimiento de la PQRSDC.
+		Someter a comité interdisciplinario, con el fin de que se tome la decisión sobre cual dependencia debe dar trámite inmediato.
+	Redireccionar en el término de dos (2) días hábiles al competente para su trámite, e informar al área que hizo mal el redireccionamiento para que no se genere nuevamente este reproceso.
+
+		Conforme al caso anterior, cuando un área recibe una solicitud vencida de otra, es decir, fuera de los términos legales para dar respuesta, se debe:
+
+	Indicar que el área que recibe la petición, está obligada a dar contestación de fondo.
+		Verificar la cadena de responsables que intervinieron en la demora del trámite, con el fin de redireccionar al culpable, con el fin que dé respuesta y asuma las consecuencias.
+	Conocer que no está obligada a responderla. El área que permitió que la solicitud venciera, deberá proporcionar una respuesta de fondo, con el apoyo del área competente.
+
+		Se recibe un derecho de petición en la entidad; sin embargo, la entidad no tiene competencia para contestarlo, razón por la cual se debe:
+
+		Informar al peticionario dentro de los cinco (5) días siguientes al de la recepción y remitir la petición a la entidad competente; luego se debe enviar copia del oficio remisorio al peticionario o en caso de no existir funcionario competente así se lo comunicará.
+		Devolver al peticionario dentro de los cinco (5) días siguientes al de la recepción y llenar el formulario E12 sobre derechos de petición sin competencia.
+	Asumir la intermediación con la entidad competente, hasta la resolución de contestación y luego enviar copia de la contestación al peticionario.
+
+		Conforme al caso anterior, con referencia a los términos para decidir o contestar la petición se debe:
+
+		Identificar que los términos iniciaron cuando la petición fue radicada, razón por la cual, se cuenta con menos tiempo para decidir o dar solución.
+		Indicar que los términos se contarán a partir del día de la recepción de la petición por la autoridad competente.
+	Conocer que los términos se contarán a partir del día siguiente a la recepción de la petición por la autoridad competente.
+
+	
+00Registraduría 2
+
+
+CASO
+Una vez verificada la competencia de la RNEC para tramitar y resolver el asunto, se deberá dar tratamiento en razón al tipo de PQRSDC. Usted debe conocer claramente el procedimiento a seguir en cada caso.
+	Conforme al caso anterior, cuando se trate de una petición se deberá:
+	
+	Enviar a la dependencia competente para su respuesta.
+		Deberá ser enviada a la dependencia competente para que expida el concepto requerido en los términos de ley.
+	Deberá ser enviada al superior inmediato del servidor público.
+
+	Conforme al caso anterior, cuando se trate de una queja se deberá:
+
+	Enviar a la dependencia competente para su respuesta.
+		Enviar enviada a la dependencia competente para su análisis y comunicación con el usuario respecto del tratamiento que se le dará.
+	Enviar al superior inmediato para su resolución, y quien determinará si amerita ser enviada a control disciplinario.
+
+	Conforme al caso anterior, cuando se trate de una denuncia se deberá:
+
+		Enviar enviada al superior jerárquico del denunciado, quien enviará el asunto a la autoridad fiscal, penal o disciplinaria correspondiente.
+		Enviar enviada a la dependencia competente para su análisis y comunicación con el denunciado respecto del tratamiento que se le dará.
+	Enviar al superior inmediato del denunciado para su resolución, y quien determinará si amerita ser enviada a control disciplinario.
+00Registraduría 2
+
+CASO
+Usted debe organizar a una serie de documentos que por mucho tiempo han estado archivados pero no organizados. Para esta labor debe conocer muy bien sobre los mecanismos de participación ciudadana.
+165734160104
+
+	Conforme al caso anterior, con referencia al primer grupo de documentos se debe:
+
+	Conocer que se trata de documentos relacionados con el referendo.
+	Indicar que se trata de documentos relacionados con el cabildo abierto.
+	Identificar que se trata de documentos relacionados con el plebiscito.
+
+	Conforme al caso anterior, con referencia al segundo grupo de documentos se debe:
+
+	Conocer que se trata de documentos relacionados con el referendo.
+	Indicar que se trata de documentos relacionados con el cabildo abierto.
+	Identificar que se trata de documentos relacionados con el plebiscito.
+
+	Conforme al caso anterior, con referencia al tercer grupo de documentos se debe:
+
+	Conocer que se trata de documentos relacionados con una consulta popular.
+	Indicar que se trata de documentos relacionados con el cabildo abierto.
+	Identificar que se trata de documentos relacionados con el plebiscito.
+
+	Conforme al caso anterior, con referencia al cuarto grupo de documentos se debe:
+00Registraduría 2
+
+
+	Conocer que se trata de documentos relacionados con una consulta popular.
+	Indicar que se trata de documentos relacionados con el cabildo abierto.
+	Identificar que se trata de documentos relacionados con el plebiscito.
+
+	Conforme al caso anterior, con referencia al quinto grupo de documentos se debe:
+
+	Conocer que se trata de documentos relacionados con una consulta popular.
+	Indicar que se trata de documentos relacionados con una iniciativa popular.
+	Identificar que se trata de documentos relacionados con un referendo.
+
+CASO
+Para el desarrollo de los objetivos de la entidad donde usted labora, se hace necesario realizar provisionalmente un documento informativo para la ciudadanía, en donde se explique brevemente los servicios que se prestan, teniendo en cuenta que no hay documentación oficial y muchos ciudadanos están requiriendo de información.
+Su jefe al ver esta necesidad, le envía un correo electrónico en donde le manifiesta que su tarea, es realizar un tríptico en Word con la información requerida.
+		Teniendo en cuenta el caso anterior, a que se podrá referir su jefe con la realización de un tríptico en Word?
+
+	Es un breve documento que consta de tres complementos. (Información tipo ABC)
+	Es una plantilla derivada de Word art que sirve para diseñar.
+	Es un tipo de publicación que posee tres caras o partes.
+
+		Teniendo en cuenta el caso anterior, por lo regular para la realización de un tríptico publicitario, se usa un tamaño de hoja 297 x 210 mm, también conocido como A4.
+¿Qué orientación debe tener el tríptico publicitario realizado en Word?
+	Vertical.
+	Horizontal.
+	Cualquier orientación.
+CASO
+
+Juana es una profesional recién graduada que está realizando su pasantía en una entidad del estado. El jefe inmediato le solicita realizar un informe sobre el estado de ciertos elementos de la oficina que ya no están en uso, pero por la inexperiencia, Juana al guardar el documento en Word, lo guarda como página web. Ante esta situación, Juana le solicita ayuda a usted para resolver el inconveniente.
+		¿Teniendo en cuenta el caso anterior, que tipo de archivo genera Word, al guardar el documentos como página web?
+
+	Genera un archivo DOC.
+	Genera un archivo HTML.
+	Genera un archivo XML.
+
+00Registraduría 2
+
+
+CASO
+
+Mario Ramírez es un nuevo funcionario de la entidad que acaba de hacer el curso de inducción para iniciar labores en el grupo de trabajo.
+En su primer día, atiende a un ciudadano que le hace tres preguntas:
+La primera hace referencia sobre que es un recurso de reposición; a lo que el funcionario contesta que es un recurso que podrá imponerse cuando se rechace la apelación.
+La segunda hace referencia sobre que es un recurso de apelación; a lo que el funcionario contesta que es un recurso que se entabla ante el inmediato superior administrativo o funcional con el mismo propósito.
+La tercera hace referencia sobre que es un recurso de queja; a lo que el funcionario contesta que es un recurso que se entabla ante quien expidió la decisión para que la aclare, modifique, adicione o revoque.
+Adicionalmente el señor Mario le indica al ciudadano que por regla general, los recursos se interpondrán por escrito y requieren de presentación personal. Igualmente podrán presentarse por medios electrónicos.
+	Teniendo en cuenta el caso anterior, la primera respuesta de Mario es:
+	Acertada.
+	Equivocada.
+	Inexacta, teniendo en cuenta que le falto explicar que este tipo de recurso es facultativo.
+	Teniendo en cuenta el caso anterior, la segunda respuesta de Mario es:
+
+	Acertada.
+	Equivocada.
+	Inexacta, teniendo en cuenta que le falto explicar que su principal propósito es la revocación.
+
+	Teniendo en cuenta el caso anterior, la tercera respuesta de Mario es:
+
+	Acertada.
+	Equivocada.
+										Inexacta,	porque	falto	explicar	que	solo	aplica	para	actos	administrativos improcedentes.
+		Teniendo en cuenta el caso anterior, la última indicación que le da el señor Mario al ciudadano:
+
+	Es correcta.
+	Es incorrecta.
+	Es inexacta, teniendo en cuenta que adicionalmente los recursos se podrán interponer de forma verbal.
+00Registraduría 2
+
+CASO
+MIPG Opera a través de un conjunto de 7 dimensiones que agrupan las políticas de gestión y desempeño institucional (Talento humano, direccionamiento estratégico y planeación, gestión con valores para resultados, evaluación de resultados, información y comunicación, gestión del conocimiento y control interno) implementadas de manera articulada e intercomunicada, permitirán que MIPG funcione.
+
+Por ejemplo, la dimensión evaluación de resultados se aprecia en dos momentos: A través del seguimiento a la gestión institucional, y en la evaluación propiamente de los resultados obtenidos. Tanto el seguimiento como la evaluación exigen contar con indicadores para monitorear y medir el desempeño de las entidades.
+
+		Teniendo en cuenta el texto anterior, los indicadores que sirven para monitorear y medir el desempeño de las entidades, se deben diseñar en:
+
+	La dimensión de gestión del conocimiento.
+	La misma dimensión de evaluación de resultados.
+	La dimensión de direccionamiento estratégico y planeación.
+
+		Teniendo en cuenta el texto anterior, dada la importancia de los indicadores para monitorear y medir el desempeño de las entidades, estos deben enfocarse en:
+		Los aspectos más importantes que debe atender una organización para cumplir con las funciones y competencias que le han sido asignadas.
+		Los criterios, directrices y normas que orientan la gestión y en los productos, resultados e impactos derivados de esta.
+	Las metas y resultados en términos de productos y servicios.
+
+		¿Teniendo en cuenta el texto anterior, cuál de las 7 dimensiones de MIPG, tiene como propósito fortalecer de forma transversal a las demás dimensiones?
+
+	Dimensión gestión del conocimiento.
+	Dimensión control interno.
+	Dimensión talento humano.
+CASO
+Uno de los objetivos de las entidades con referencia a MIPG, es el de contar con servidores públicos bien informados sobre cómo opera la entidad, y con ciudadanos bien informados sobre cómo hacer efectivos sus derechos, con el fin de fomentar la eficiencia, la eficacia, la calidad y la transparencia en la gestión pública, la rendición de cuentas por parte de la organización y el control social ciudadano.
+
+	Teniendo en cuenta el texto anterior este propósito hace referencia a:
+	La dimensión gestión del conocimiento.
+	La dimensión direccionamiento estratégico.
+	La dimensión de información y comunicación.
+00Registraduría 2
+
+CASO
+Un funcionario de una entidad del orden nacional, ha sido suspendido provisionalmente sin derecho a remuneración alguna, por un funcionario que le está adelantando un procedimiento sancionatorio fiscal; el cual argumenta que tiene elementos de juicio que evidencian que la permanencia en el cargo del funcionario, posibilita que continúe cometiendo la misma conducta por el cual fue suspendido. Por esta razón ordena motivadamente la suspensión.
+
+El término de la suspensión provisional será de un mes, prorrogable hasta en otro tanto. En todo caso, cuando desaparezcan los motivos que dieron lugar a la medida, la suspensión provisional deberá ser revocada.
+		¿Teniendo en cuenta el caso anterior, quien podrá revocar la suspensión provisional del funcionario en caso que desaparezcan los motivos que dieron lugar a la medida?
+
+		Deberá ser revocada únicamente por el superior funcional del funcionario competente para dictar el falle en primera instancia.
+	Deberá ser revocada únicamente por el funcionario que la profirió.
+	Deberá ser revocada por quien la profirió, o por el superior funcional del funcionario competente para dictar el fallo en primera instancia.
+		Suponiendo que el funcionario tuvo una suspensión provisional de 1 mes, mientras se adelantaba el proceso administrativo y después se le dictamina una sanción de tres meses de suspensión de su cargo sin derecho a remuneración alguna, para su cumplimiento:
+
+		Tiene que cumplir con la sanción de los tres meses de suspensión, sin derecho a remuneración alguna.
+		Solo debe cumplir 2 meses de sanción, teniendo en cuenta que ya tuvo suspensión provisional de 1 mes.
+	Puede cambiar el tiempo por una multa basada en los perjuicios causados.
+	Suponiendo que el funcionario sea reintegrado a su cargo sin imposición de sanción:
+	Tendrá derecho a reintegrarse inmediatamente sin remuneración por un mes más.
+		Tendrá derecho a reintegrarse inmediatamente a su cargo y percibir sus ingresos derivados normalmente.
+	Tendrá derecho a reintegrarse inmediatamente y al reconocimiento y pago de la remuneración dejada de percibir durante el periodo de suspensión.
+		¿Teniendo en cuenta el caso anterior, que sucede con los aportes parafiscales del funcionario, en caso de que sea reintegrado a su cargo sin imposición de sanción?
+		La suspensión del pago de la remuneración, subsistirá a cargo del funcionario la obligación de hacer los aportes a la seguridad social y los parafiscales respectivos.
+		La suspensión del pago de la remuneración, subsistirá a cargo de la entidad la obligación de hacer los aportes a la seguridad social y los parafiscales respectivos.
+	Los aportes a la seguridad social y los parafiscales respectivos quedan congelados.
+00Registraduría 2
+
+CASO
+El plebiscito sobre los acuerdos de paz de Colombia de 2016, fue el mecanismo de refrendación para aprobar los acuerdos entre el gobierno de Colombia y la guerrilla de las FARC el 2 de octubre de 2016. El objeto de esta consulta, era que la ciudadanía expresara su aprobación o rechazo a los acuerdos de paz entre el gobierno y las FARC en la Habana. Para que el acuerdo fuese válido, el Sí debería contar al menos con el 13% del censo electoral (4 396 626 votos), y superar en número de votos al No. El resultado fue una victoria del No.
+
+El resultado del plebiscito obligó al Gobierno a renegociar el acuerdo tomando en consideración las objeciones de los opositores del acuerdo, a la vez que creó incertidumbre sobre la aplicación legal de los acuerdos. Tras un periodo de negociación con los promotores del no, el gobierno y las FARC EP acordaron un nuevo texto para el acuerdo de paz, el cual se firmó el 24 de noviembre en el teatro Colon de Bogotá.
+
+	Teniendo en cuenta el caso anterior, podemos establecer que un plebiscito es:
+		El derecho político de un grupo de ciudadanos de presentar Proyecto de Acto legislativo y de ley ante el Congreso de la República, de ordenanza ante las Asambleas Departamentales, de acuerdo ante los Concejos Municipales o Distritales y de resolución ante las Juntas Administradoras Locales, y demás resoluciones de las corporaciones de las entidades territoriales, de acuerdo con las leyes que las reglamentan, según el caso, para que sean debatidos y posteriormente aprobados, modificados o negados por la corporación pública correspondiente.
+		El pronunciamiento del pueblo convocado por el presidente de la República, mediante el cual apoya o rechaza una determinada decisión del Ejecutivo.
+	La convocatoria que se hace al pueblo para que apruebe o rechace un proyecto de norma jurídica o derogue o no una norma ya vigente.
+		¿Teniendo en cuenta el caso anterior, porque se firmaron los acuerdos, si la victoria del plebiscito estuvo representada en el NO?
+
+		Se firmaron teniendo en cuenta que el SI logro el umbral necesario para aprobar el 80% de los acuerdos. El restante fue eliminado.
+		El gobierno tuvo que renegociar el acuerdo teniendo en cuenta las objeciones de los opositores, luego estos nuevos acuerdos fueron ratificados por el presidente de la república y representantes de la comunidad internacional.
+	El gobierno tuvo que renegociar el acuerdo teniendo en cuenta las objeciones de los opositores, luego estos nuevos acuerdos fueron ratificados por el senado de la república y la cámara de representantes.
+00Registraduría 2
+
+RESPUESTAS
+
+
+		C. Conocer que los términos para contestarlas empiezan a contar a partir del día siguiente a la fecha de ingreso a la RNEC.
+PQRSDC RNEC, punto 7.2.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		B. Conocer que el tiempo de respuesta al peticionario es de 15 días hábiles siguientes a la recepción.
+PQRSDC RNEC, punto 7.2.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		A. Indicar que el tiempo de respuesta al peticionario es de 10 días hábiles siguientes a la recepción.
+PQRSDC RNEC, punto 7.2.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		C. Identificar que el tiempo de respuesta al peticionario es de 30 días hábiles siguientes a la recepción.
+PQRSDC RNEC, punto 7.2.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		A. Indicar que el tiempo de respuesta al peticionario es de 5 días hábiles siguientes a la recepción.
+PQRSDC RNEC, punto 7.2.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		A. Validar si la entidad, la dependencia y usted como servidor público tienen competencia para dar respuesta.
+Al recibir cualquier solicitud de PQRSDC se debe como primera acción validar si la RNEC, la dependencia y el servidor público tienen competencia para dar respuesta.
+PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		B. Asumirla, tramitarla y responderla en los términos legales. 
+		PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		A. Enviarla al competente en él término de dos (2) días hábiles siguientes a su recepción.
+PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+00Registraduría 2
+
+		C. Redireccionar en el término de dos (2) días hábiles al competente para su trámite, e informar al área que hizo mal el redireccionamiento para que no se genere nuevamente este reproceso.
+PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		C. Conocer que no está obligada a responderla. El área que permitió que la solicitud venciera, deberá proporcionar una respuesta de fondo, con el apoyo del área competente.
+PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		A. Informar al peticionario dentro de los cinco (5) días siguientes al de la recepción y remitir la petición a la entidad competente; luego se debe enviar copia del oficio remisorio al peticionario o en caso de no existir funcionario competente así se lo comunicará.
+PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		C. Conocer que los términos se contarán a partir del día siguiente a la recepción de la petición por la autoridad competente.
+PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		A. Enviar a la dependencia competente para su respuesta. 
+		PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		C. Enviar al superior inmediato para su resolución, y quien determinará si amerita ser enviada a control disciplinario.
+PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+		A. Enviar enviada al superior jerárquico del denunciado, quien enviará el asunto a la autoridad fiscal, penal o disciplinaria correspondiente.
+PQRSDC RNEC, punto 7.3.
+https://www.registraduria.gov.co/IMG/pdf/scpd01.pdf
+
+	C. Identificar que se trata de documentos relacionados con el plebiscito.
+Plebiscito: Pronunciamiento popular convocado por el Presidente de la República, mediante el cual se aprueban o rechazan las políticas o decisiones del ejecutivo. https://www.registraduria.gov.co/Definiciones-de-electoral.html
+	
+	
+00Registraduría 2
+
+
+	A. Conocer que se trata de documentos relacionados con el referendo.
+Referendo: Consulta que el gobierno nacional, departamental, distrital o municipal hace al pueblo, para que aprueba o rechace un proyecto de norma jurídica o derogue una ya vigente.
+https://www.registraduria.gov.co/Definiciones-de-electoral.html
+
+	A. Conocer que se trata de documentos relacionados con una consulta popular.
+Consulta Popular: Mecanismo por el cual se pone a consideración del pueblo una decisión de trascendencia, para que se pronuncie al respecto. https://www.registraduria.gov.co/Definiciones-de-electoral.html
+
+	B. Indicar que se trata de documentos relacionados con el cabildo abierto.
+Cabildo abierto: Reunión pública de concejos municipales o distritales y juntas administradoras locales, en la cual los habitantes podrán participar directamente con el fin de discutir asuntos de interés para la comunidad. https://www.registraduria.gov.co/Definiciones-de-electoral.html
+
+	B. Indicar que se trata de documentos relacionados con una iniciativa popular.
+Iniciativa Popular: Derecho constitucional que tienen los ciudadanos de presentar proyectos de actos legislativos, leyes, ordenanzas, acuerdos y resoluciones para que sean debatidos, modificados, aprobados o negados en la corporación pública respectiva.
+https://www.registraduria.gov.co/Definiciones-de-electoral.html
+		
+		C. Es un tipo de publicación que posee tres caras o partes. 
+		https://es.wikipedia.org/wiki/Tr%C3%ADptico_(publicidad)
+
+		B. Horizontal.
+		https://es.wikipedia.org/wiki/Tr%C3%ADptico_(publicidad)
+	B. Genera un archivo HTML.
+Al guardar un documento de Microsoft Word como una página Web (en el menú archivo, haga clic en Guardar como página Web), Word convierte automáticamente la página HTML (lenguaje de marcado de hipertexto), el lenguaje utilizado por los exploradores Web para leer páginas Web.
+
+	B. Equivocada.
+El recurso de reposición, es un recurso que se hace ante quien expidió la decisión para que la aclare, modifique, adicione o revoque.
+Ley 1437 de 2011, articulo 74. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41249&dt=S
+
+
+
+00Registraduría 2
+
+
+	A. Acertada.
+
+No habrá apelación de las decisiones de los Ministros, Directores de Departamento Administrativo, superintendentes y representantes legales de las entidades descentralizadas ni de los directores u organismos superiores de los órganos constitucionales autónomos. Tampoco serán apelables aquellas decisiones proferidas por los representantes legales y jefes superiores de las entidades y organismos del nivel territorial.
+Ley 1437 de 2011, artículo 74. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41249&dt=S
+	B. Equivocada.
+
+El recurso de queja, aplica cuando se rechace el de apelación. El recurso de queja es facultativo y podrá interponerse directamente ante el superior del funcionario que dictó la decisión, mediante escrito al que deberá acompañarse copia de la providencia que haya negado el recurso.
+Ley 1437 de 2011, articulo 74. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41249&dt=S
+	B. Es incorrecta.
+
+Por regla general los recursos se interpondrán por escrito, y no requiere de presentación personal si quien lo presenta ha sido reconocido en la actuación. Igualmente, podrán presentarse por medios electrónicos.
+Ley 1437 de 2011, artículo 77. https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41249&dt=S
+	C. La dimensión de direccionamiento estratégico y planeación.
+El propósito de esta dimensión es permitirle a una entidad publica, definir la ruta estratégica que guiara su gestión institucional, con miras a garantizar los derechos, satisfacer las necesidades y solucionar los problemas de los ciudadanos destinatarios de sus productos y servicios, así como fortalecer la confianza ciudadana y la legitimidad. https://www.funcionpublica.gov.co/web/mipg/como-opera-mipg
+
+		B. Los criterios, directrices y normas que orientan la gestión y en los productos, resultados e impactos derivados de esta.
+		https://www.funcionpublica.gov.co/web/mipg/como-opera-mipg
+		A. Dimensión gestión del conocimiento.
+		https://www.funcionpublica.gov.co/web/mipg/como-opera-mipg
+		C. La dimensión de información y comunicación.
+		https://www.funcionpublica.gov.co/web/mipg/como-opera-mipg
+
+
+
+00Registraduría 2
+
+
+		C. Deberá ser revocada por quien la profirió, o por el superior funcional del funcionario competente para dictar el fallo en primera instancia.
+Ley 1437 de 2011, articulo 47 A https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41249&dt=S
+		B. Solo debe cumplir 2 meses de sanción, teniendo en cuenta que ya tuvo una suspensión provisional de 1 mes.
+Cuando la sanción impuesta fuere de suspensión, para su cumplimiento se tendrá en cuenta el lapso cumplido de la suspensión provisional.
+Ley 1437 de 2011, artículo 47 A https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41249&dt=S
+
+		C. Tendrá derecho a reintegrarse inmediatamente y al reconocimiento y pago de la remuneración dejada de percibir durante el periodo de suspensión.
+		
+Quien hubiere sido suspendido provisionalmente será reintegrado a su cargo o función y tendrá derecho al reconocimiento y pago de la remuneración dejada de percibir durante el período de suspensión, cuando el procedimiento administrativo sancionatorio fiscal termine o sea archivado sin imposición de sanción.
+Ley 1437 de 2011, articulo 47 A https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41249&dt=S
+		B. La suspensión del pago de la remuneración, subsistirá a cargo de la entidad la obligación de hacer los aportes a la seguridad social y los parafiscales respectivos. 
+		Ley 1437 de 2011, artículo 47 A https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41249&dt=S
+
+		B. El pronunciamiento del pueblo convocado por el presidente de la República, mediante el cual apoya o rechaza una determinada decisión del Ejecutivo.
+
+Ley 134 de 1994, articulo 7 http://www.secretariasenado.gov.co/senado/basedoc/ley_0134_1994.html
+		C. El gobierno tuvo que renegociar el acuerdo teniendo en cuenta las objeciones de los opositores, luego estos nuevos acuerdos fueron ratificados por el senado de la república y la cámara de representantes.
+Ley 134 de 1994, articulo 7 http://www.secretariasenado.gov.co/senado/basedoc/ley_0134_1994.html
+

@@ -1,0 +1,191 @@
+﻿NIVEL TÉCNICOS
+Antes de iniciar con las diferentes versiones que tenemos de pruebas comportamentales, a continuación, encontraras algunos ejemplos de las últimas pruebas realizadas por la CNSC, que creemos que serán de gran ayuda.
+El cambio más relevante que encontramos frente a los últimos exámenes realizados por la CNSC, es que no se enfrentan situaciones como en alguna de nuestras versiones, sino que se da una frase y a partir de esta, se debe seleccionar alguna de las tres opciones de respuesta A, B o C.
+La metodología es la misma de la que explicamos más adelante en nuestras versiones de pruebas comportamentales, que se traduce en identificar cuáles son las competencias que van a evaluar, de acuerdo con el decreto 815 de 2018 y conforme a esto, se deben enfocar las respuestas.
+Para recordar cuales son las competencias que debemos tener en cuenta a la hora de contestar las pruebas comportamentales, a continuación, las describimos por niveles; esto quiere decir que usted como aspirante, únicamente debe tener en cuenta las competencias de su nivel y de esta forma enfocar sus respuestas. Más adelante damos varios ejemplos de estas nuevas pruebas.
+TÉCNICO
+En este caso, se supone que usted es un aspirante a la convocatoria en el nivel técnico, esto quiere decir que únicamente tendrá en cuenta las siguientes competencias:
+	Confiabilidad técnica.
+	Disciplina.
+	Responsabilidad.
+CASO
+		La entidad a la cual usted pertenece, diseñó un concurso para todos los funcionarios, con el cual busca premiar la creatividad en la realización de una campaña que tiene que ver con la racionalización del consumo de papel y el aspecto ambiental al interior de la organización. Usted se da cuenta que tiene una excelente idea que hace tiempo ha venido trabajando y que tiene que ver con el tema propuesto; en este caso usted:
+Aplica los conocimientos técnicos que posee y los aplica en el proyecto para presentarlo ante la empresa.
+Comparte con sus compañeros sus ideas y presentan en grupo el proyecto final.
+Trabaja con sus compañeros en la ejecución de un nuevo proyecto que incluya las ideas de todos.
+		En el proceso que usted maneja al interior de la organización, se están presentando constantes inconvenientes con el protocolo establecido, puesto que se está utilizando mucho papel y el tiempo de respuesta para el cliente final es muy amplio. En este caso usted:
+Comunica a su jefe inmediato este incidente con el fin de que se verifique el protocolo y se puedan establecer soluciones.
+Comunica a sus compañeros el inconveniente que se está presentando, con el fin de que ellos tengan conocimiento sobre el protocolo que está fallando.
+Presenta a su jefe inmediato una propuesta que ponga fin a los inconvenientes presentados en el proceso, con el fin de ser aprobada por la organización.
+CASO
+Una señora que pasaba por la entrada de la oficina de atención al público, se tropezó con una reja de protección que había colocado la policía nacional para contener una marcha de manifestantes el día anterior. 
+La señora golpeada recibe asesoría de otra señora que dice ser abogada, la cual le manifiesta que puede entablar una demanda en contra de la entidad por daños y perjuicios. Las dos señoras entran a las instalaciones de la entidad y comienzan a gritar para ser escuchadas, pero los funcionarios no entienden lo que sucede, porque hay mucha gente por atender.
+Pedro al ver esta situación, habla con las señoras manifestándole que hay mucha gente, pero que él puede ayudarlas para que sean atendidas.  
+Juan es otro funcionario de la entidad que está viendo la forma de acelerar la atención de los ciudadanos para que no haya congestión y decide autorizar un turno preferencial a las señoras que pedro atendió.
+Las señoras con su turno pasan a ser atendidas por Julián, el cual comienza a hacer una serie de preguntas y seguidamente les entrega un documento equivalente al trámite que realiza la entidad. Las señoras ofuscadas le dicen a Juan, que ellas no iban a realizar ningún trámite; que lo que ellas querían era colocar una demanda a la entidad.
+		Teniendo en cuenta el caso anterior, el actuar de Julián hace referencia a una competencia del nivel:
+	Asistencial.
+	Técnico.
+	Profesional.
+CASO
+Uno de los días en que se desato el estallido social en Colombia, un grupo de encapuchados lograron acceder a las instalaciones de una oficina de una entidad del orden nacional. 
+Estos encapuchados lograron retener por varias horas a un grupo de funcionarios de la entidad.
+Leonardo en medio del caos, le indica a sus compañeros que en alguna ocasión recibió inducción de la policía nacional para este tipo de casos y les indica a sus compañeros que no miren a las personas a los ojos, que hablen en un tono mesurado y que sigan instrucciones. Carlos al igual que la mayoría de sus compañeros, deciden acatar este conocimiento de Leonardo y logran calmar los ánimos de los encapuchados.
+Uno de los encapuchados comienza a realizar preguntas a Mauricio sobre si existe dinero en la oficina, si existen expedientes delicados o si hay información de valor; a lo que Mauricio trata de evadir estos temas que indagan sobre información confidencial.
+		Teniendo en cuenta el caso anterior, la competencia demostrada por Carlos y los demás, hace referencia a la competencia:
+Responsabilidad.
+Seguimiento de indicaciones.
+Disciplina.
+		Teniendo en cuenta el caso anterior, el actuar de Mauricio evidencia una competencia comportamental llamada:
+Confiabilidad técnica.
+Confidencialidad
+Manejo de la información.
+CASO
+		En el desarrollo de sus funciones, su jefe realiza supervisión constante a todos los funcionarios. Ante esta situación usted:
+	No tiene problema con eso.
+	Prefiere anticiparse a situaciones antes de que llegue.
+	Colabora para agilizar la supervisión.
+CASO
+	Sobre los problemas en el trabajo:
+	Prefiero dar solución ajustado a los lineamientos normativos y organizacionales.
+	Prefiero hallar la solución precisa con base en las prioridades de la entidad.
+	Prefiero articular mis decisiones apoyado en los compañeros que puedan aportar.
+CASO
+	Sobre la relación con los demás:
+		Prefiero mejorar cada día la relación con los demás, teniendo en cuenta que son las personas con quien pasó gran parte del tiempo.
+	Prefiero tener una buena relación, pero utilizar el tiempo libre de manera eficiente.
+	Prefiere mantener una buena comunicación, estableciendo las afinidades y las diferencias con respeto.
+CASO
+	Sobre la relación con el ciudadano:
+	Prefiero dar respuesta inmediata a sus requerimientos o solicitudes.
+		Prefiero mantener a la mano toda clase de ayudas que permitan brindar un buen servicio.
+	Prefiero tener siempre una relación cercana con los ciudadanos; en especial las personas más vulnerables.
+CASO
+	Sobre el cumplimiento de metas en su trabajo:
+		Prefiero cumplirlas de forma individual, pero apoyando al grupo de trabajo para cumplir a nivel grupal.
+	Prefiero cumplir con eficiencia las tareas encomendadas.
+	Prefiero cumplir siempre con calidad y eficiencia.
+CASO
+	Sobre la adquisición de nuevos conocimientos:
+	Prefiero articularlos por medio de la interacción con los demás.
+	Prefiero mantener actualizado en conocimientos técnicos para apoyar mi gestión.
+	Prefiero anticiparme a los conocimientos que puedan ser necesarios en el desarrollo de mi gestión.
+CASO
+	Respecto a las fallas tecnológicas de la entidad
+	Aporta soluciones alternativas en lo que se refiere a sus saberes específicos.
+	Espera y recibe instrucciones sobre contingencias que se generen.
+	Se muestra dispuesto a cooperar con el fin de solucionar los inconvenientes.
+CASO
+	Respecto a las altas cargas de trabajo
+		Prefiero verificar nuevamente las opciones para aumentar la productividad y así cumplir eficientemente.
+	Cumplo eficientemente las tareas encomendadas.
+	Prefiero asumirlas con la colaboración de todo el equipo de trabajo.
+CASO
+En una oficina de una entidad del orden nacional, se ha instalado un sistema de turnos, con el fin de brindar un buen servicio a los ciudadanos. Por causa de una descarga eléctrica, se evidencia que el sistema de turnos no está funcionando bien; esto ocasiona el retraso en la atención de los ciudadanos.
+Juan que es funcionario de la entidad, toma la iniciativa de comunicar de forma verbal a todos los ciudadanos que están a la espera de atención, que hay problemas con el sistema de turnos, razón por la cual habrá demora en el servicio.
+Pedro al igual que los demás compañeros, deciden guardar la calma y seguir en sus labores, mientras que María decide llamar al grupo de informática para dar a conocer sobre el caso, pero al no tener respuesta, decide dirigirse personalmente a las oficinas de informática para gestionar una solución.
+		Teniendo en cuenta el caso anterior, el comportamiento de pedro y los demás compañeros, hace referencia a un nivel:
+	Asistencial.
+	Técnico.
+	Profesional.
+		¿Teniendo en cuenta el caso anterior, cual debería ser la actuación de Paulina Vega, quien es una funcionaria del nivel asesor en la entidad?
+Establecer los perjuicios causados a los ciudadanos, como consecuencia de los daños al sistema de turnos.
+Colaborar con los demás compañeros, haciendo las labores del sistema de turnos de forma manual.
+Prever posibles daños que se puedan presentar en el sistema de turnos y hallar una solución.
+CASO
+Usted es el encargado de seleccionar 4 posibles candidatos a 4 vacantes que existen en la entidad. Hay una vacante para el nivel asistencial, una para el nivel técnico, una para el nivel profesional y otra para el nivel asesor.
+Uno de los retos que existen, es que usted no sabe en qué nivel educativo esta cada uno; esto con el fin de destacar cuales son las competencias de cada aspirante sin importar su nivel educativo.
+La pregunta que se les hace a todos los aspirantes es la siguiente:
+“Desde la posición como funcionario de la entidad, cuál sería su aporte para la lucha contra la corrupción al interior de la misma”
+		Juan contesta que para este problema, lo primero es hacer una investigación seria y documentada, que brinde información sobre los focos de corrupción y así hallar posibles soluciones. Al finalizar a usted le informan que Juan está aspirando a un nivel asesor, teniendo en cuenta su nivel educativo. Ante esta situación usted:
+	Lo contrata.
+	No lo contrata
+	La respuesta de Juan no se ajusta a ninguna competencia.
+		Lucía contesta que para este problema, la posible solución es la supervisión constante de la oficina de control interno; esto podría mitigar los actos de corrupción cometidos por algunos funcionarios. Al finalizar a usted le informan que Lucia está aspirando para un cargo técnico, teniendo en cuenta su nivel educativo. Ante esta situación usted:
+	La contrata.
+	No la contrata.
+	La respuesta de Lucia no se ajusta a ninguna competencia.
+CASO
+	Ante los nuevos retos en su área laboral:
+	Prefiero afrontarlos en cooperación con los demás.
+		Los afronto con conocimiento, revisando permanentemente los avances en los procesos.
+	Me enfoco en superar los retos, atendiendo criterios de calidad y mejora continua.
+CASO
+		Cuando debo atender a un ciudadano con el cual he tenido malas experiencias pasadas:
+	Lo atiendo en el menor tiempo posible de forma eficiente.
+	Trato de captar adecuadamente sus necesidades para poder atenderlo mejor.
+	Trato de anticiparme a posibles problemas que pueda tener el ciudadano, para brindar soluciones adecuadas.
+CASO
+Se está desarrollando en la entidad un concurso llamado el gran Prix del conocimiento. Este concurso consiste en que cada funcionario debe estudiar a fondo el proceso que desarrolla y adicionalmente de forma general los demás procesos de la entidad.
+Una de las características del concurso, es que al final los puntajes no serán individuales, sino que se calculara un promedio por cada grupo de trabajo para establecer un ganador.
+Solo falta un compañero por presentar la prueba en línea, pero se conoce por muchos colegas, que el compañero no ha estudiado ni se ha preparado. Esto puede afectar el promedio del grupo.
+Juan le propone al compañero que le hace la prueba para que no afecte el promedio del grupo. Pedro le propone ayudarlo para hacer juntos la prueba. Lucia le propone explicarle los procesos de la entidad para que el compañero aprenda y presente la prueba.
+		Teniendo en cuenta el caso anterior, la propuesta de pedro demuestra un comportamiento del nivel:
+Profesional.
+Técnico.
+Asistencial.
+CASO
+	¿Con cuál de los siguientes grupos se siente mayormente identificado?
+	Animado, sociable, entusiasta, activista.
+	Adaptable, sumiso, reservado, paciente.
+	Aventurero, decidido, inventivo, positivo.
+CASO
+	¿Con cuál de los siguientes grupos se siente mayormente identificado?
+	Independiente, instigador, líder, productivo.
+	Encantador, inspirador, cordial, vivaz.
+	Diplomático, inofensivo, conciliador, escucha.
+
+
+
+
+
+
+
+RESPUESTAS
+	A. Aplica los conocimientos técnicos que posee y los aplica en el proyecto para presentarlo ante la empresa.
+	Explicación: Para este caso es posible que las opciones B y C sean aceptables porque no reflejan egoísmo en las acciones; sin embargo debe recordar que usted como técnico tiene ciertas competencias que debe enfatizar en sus respuestas; por lo tanto, aunque las respuestas B y C hacen énfasis en el trabajo en equipo y la colaboración, la respuesta A es más acertada al reflejar la confiabilidad técnica que es una de sus competencias como técnico.
+		C. Presenta a su jefe inmediato una propuesta que ponga fin a los inconvenientes presentados en el proceso, con el fin de ser aprobada por la organización.
+		Explicación: Para este caso, la respuesta que tiene mayor afinidad con las competencias referentes al nivel técnico es la C, puesto que demuestra Confiabilidad técnica al emitir conceptos técnicos, precisos y pertinentes ajustados a los lineamientos normativos y organizacionales.
+		B. Técnico
+		Se hace referencia a la competencia confiabilidad técnica.
+		C. Disciplina.
+		Esta es una competencia de nivel técnico. Decreto 815 de 2018 
+		C. Manejo de la información.
+		Evade temas que indagan sobre información confidencial. Decreto 815 de 2018 
+		A. No tiene problema con eso.
+		Técnico - (Disciplina)
+		B. Prefiero hallar la solución precisa con base en las prioridades de la entidad.
+		Técnico - (Aporte técnico profesional)
+		B. Prefiero tener una buena relación, pero utilizar el tiempo libre de manera eficiente.
+		Técnico - (Aporte técnico profesional)
+		B. Prefiero mantener a la mano toda clase de ayudas que permitan brindar un buen servicio.
+		Técnico - (Aporte técnico profesional)
+		B. Prefiero cumplir con eficiencia las tareas encomendadas.
+		Técnico - (Aporte técnico profesional)
+		B. Prefiero mantener actualizado en conocimientos técnicos para apoyar mi gestión.
+		Técnico - (Confiabilidad técnica)
+		B. Espera y recibe instrucciones sobre contingencias que se generen.
+		Técnico - (Disciplina)
+		B. Cumplo eficientemente las tareas encomendadas.
+		Técnico - (Responsabilidad).
+		B. Técnico. 
+		Competencia: Disciplina; Recibe instrucciones y desarrolla actividades acorde con las mismas.
+		C. Prever posibles daños que se puedan presentar en el sistema de turnos y hallar una solución.
+		Competencia: Creatividad e innovación; Prevé situaciones y alternativas de solución que orienten la toma de decisiones de la alta dirección
+		A. Lo contrata.
+		Competencia: Creatividad e innovación. (Nivel asesor); Adelanta estudios o investigaciones y los documenta, para contribuir a la dinámica de la entidad y su competitividad.
+		A. La contrata.
+		Competencia: Disciplina (Nivel técnico) Acepta la supervisión constante 
+		B. Los afronto con conocimiento, revisando permanentemente los avances en los procesos
+		Técnico -  (Disciplina)
+		A. Lo atiendo en el menor tiempo posible de forma eficiente
+		Técnico - (Responsabilidad)
+		 B. Técnico.
+		Responsabilidad.
+		B. Adaptable, sumiso, reservado, paciente. 
+		Técnicos.
+		C. Diplomático, inofensivo, conciliador, escucha.
+		Técnicos
+		
+		
+

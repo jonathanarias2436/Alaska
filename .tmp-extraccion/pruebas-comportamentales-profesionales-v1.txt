@@ -1,0 +1,200 @@
+﻿NIVEL PROFESIONAL
+Antes de iniciar con las diferentes versiones que tenemos de pruebas comportamentales, a continuación, encontraras algunos ejemplos de las últimas pruebas realizadas por la CNSC, que creemos que serán de gran ayuda.
+El cambio más relevante que encontramos frente a los últimos exámenes realizados por la CNSC, es que no se enfrentan situaciones como en alguna de nuestras versiones, sino que se da una frase y a partir de esta, se debe seleccionar alguna de las tres opciones de respuesta A, B o C.
+La metodología es la misma de la que explicamos más adelante en nuestras versiones de pruebas comportamentales, que se traduce en identificar cuáles son las competencias que van a evaluar, de acuerdo con el decreto 815 de 2018 y conforme a esto, se deben enfocar las respuestas.
+Para recordar cuales son las competencias que debemos tener en cuenta a la hora de contestar las pruebas comportamentales, a continuación, las describimos por niveles; esto quiere decir que usted como aspirante, únicamente debe tener en cuenta las competencias de su nivel y de esta forma enfocar sus respuestas. Más adelante damos varios ejemplos de estas nuevas pruebas.
+PROFESIONAL
+En este caso, se supone que usted es un aspirante a la convocatoria en el nivel profesional, esto quiere decir que únicamente tendrá en cuenta las siguientes competencias:
+	Aporte técnico profesional.
+	Comunicación efectiva.
+	Gestión de procedimientos.
+	Instrumentación de decisiones.
+CASO
+		La división donde usted trabaja, se verá afectada en su totalidad por los diferentes cambios normativos que han surgido en los últimos días; estos cambios normativos obligan a realizar ajustes en la papelería utilizada, los procedimientos efectuados y los informes diarios, mensuales y anuales de la división. Conforme a esta situación, usted:
+		Investiga con anterioridad todo lo referente a la información relacionada con los futuros cambios, con el fin de estar preparado.
+		Estudia los cambios normativos anticipadamente con el fin de adaptarse eficientemente a los futuros cambios.
+		Estudia los cambios normativos anticipadamente y elabora un mecanismo que facilite los cambios a realizar sin que cause mayor traumatismo.
+CASO
+		En la entidad donde usted trabaja, próximamente se estrenara un nuevo servicio, como respuesta a las necesidades de los usuarios que por mucho tiempo venían quejándose por las deficiencias en su ejecución. 
+		Para este servicio se requiere que los funcionarios de su área conozcan el manejo de un nuevo aplicativo que permitirá una ágil atención; gracias a su antiguo trabajo, usted ya conocía el funcionamiento de este aplicativo, por lo tanto usted:
+Repasa los temas referentes al aplicativo, con el fin de estar muy bien preparado para la entrada en ejecución del mismo.
+Le propone a su jefe inmediato y a sus compañeros, realizar sesiones de capacitación, con el objetivo de que todos aprendan rápidamente el uso del aplicativo.
+Le manifiesta a su jefe inmediato con el fin de ponerse a su disposición para lo que necesite.
+CASO
+Una señora que pasaba por la entrada de la oficina de atención al público, se tropezó con una reja de protección que había colocado la policía nacional para contener una marcha de manifestantes el día anterior. 
+La señora golpeada recibe asesoría de otra señora que dice ser abogada, la cual le manifiesta que puede entablar una demanda en contra de la entidad por daños y perjuicios. Las dos señoras entran a las instalaciones de la entidad y comienzan a gritar para ser escuchadas, pero los funcionarios no entienden lo que sucede, porque hay mucha gente por atender.
+Pedro al ver esta situación, habla con las señoras manifestándole que hay mucha gente, pero que él puede ayudarlas para que sean atendidas.  
+Juan es otro funcionario de la entidad que está viendo la forma de acelerar la atención de los ciudadanos para que no haya congestión y decide autorizar un turno preferencial a las señoras que pedro atendió.
+Las señoras con su turno pasan a ser atendidas por Julián, el cual comienza a hacer una serie de preguntas y seguidamente les entrega un documento equivalente al trámite que realiza la entidad. Las señoras ofuscadas le dicen a Juan, que ellas no iban a realizar ningún trámite; que lo que ellas querían era colocar una demanda a la entidad.
+		Teniendo en cuenta el caso anterior, el actuar de Juan hace referencia a una competencia del nivel:
+Asistencial.
+Técnico.
+Profesional.
+		Teniendo en cuenta el caso anterior, podemos establecer que el funcionario que tiene mayor responsabilidad en el caso es:
+Pedro.
+Juan.
+Julián.
+CASO
+Uno de los días en que se desato el estallido social en Colombia, un grupo de encapuchados lograron acceder a las instalaciones de una oficina de una entidad del orden nacional. 
+Estos encapuchados lograron retener por varias horas a un grupo de funcionarios de la entidad.
+Leonardo en medio del caos, le indica a sus compañeros que en alguna ocasión recibió inducción de la policía nacional para este tipo de casos y les indica a sus compañeros que no miren a las personas a los ojos, que hablen en un tono mesurado y que sigan instrucciones. Carlos al igual que la mayoría de sus compañeros, deciden acatar este conocimiento de Leonardo y logran calmar los ánimos de los encapuchados.
+Uno de los encapuchados comienza a realizar preguntas a Mauricio sobre si existe dinero en la oficina, si existen expedientes delicados o si hay información de valor; a lo que Mauricio trata de evadir estos temas que indagan sobre información confidencial.
+		Teniendo en cuenta el caso anterior, la competencia demostrada por Leonardo hace referencia a:
+Aporte técnico profesional.
+Comunicación efectiva.
+Toma de decisiones.
+		Teniendo en cuenta el caso anterior, el actuar de Mauricio evidencia una competencia comportamental llamada:
+Confiabilidad técnica.
+Confidencialidad
+Manejo de la información.
+CASO
+	En el desarrollo de sus funciones, su jefe realiza supervisión constante a todos los funcionarios. Ante esta situación usted:
+No tiene problema con eso.
+Prefiere anticiparse a situaciones antes de que llegue.
+Colabora para agilizar la supervisión.
+CASO
+	Sobre los problemas en el trabajo:
+	Prefiero dar solución ajustado a los lineamientos normativos y organizacionales.
+	Prefiero hallar la solución precisa con base en las prioridades de la entidad.
+	Prefiero articular mis decisiones apoyado en los compañeros que puedan aportar.
+CASO
+Sobre la relación con los demás:
+		Prefiero mejorar cada día la relación con los demás, teniendo en cuenta que son las personas con quien paso gran parte del tiempo.
+		Prefiero tener una buena relación, pero utilizar el tiempo libre de manera eficiente.
+		Prefiere mantener una buena comunicación, estableciendo las afinidades y las diferencias con respeto.
+CASO
+	Sobre la relación con el ciudadano:
+	Prefiero dar respuesta inmediata a sus requerimientos o solicitudes.
+		Prefiero mantener a la mano toda clase de ayudas que permitan brindar un buen servicio.
+	Prefiero tener siempre una relación cercana con los ciudadanos; en especial las personas más vulnerables.
+CASO
+	Sobre el cumplimiento de metas en su trabajo:
+		Prefiero cumplirlas de forma individual, pero apoyando al grupo de trabajo para cumplir a nivel grupal.
+	Prefiero cumplir con eficiencia las tareas encomendadas.
+	Prefiero cumplir siempre con calidad y eficiencia.
+CASO
+	Sobre la adquisición de nuevos conocimientos:
+	Prefiero articularlos por medio de la interacción con los demás.
+	Prefiero mantener actualizado en conocimientos técnicos para apoyar mi gestión.
+	Prefiero anticiparme a los conocimientos que puedan ser necesarios en el desarrollo de mi gestión.
+CASO
+	Respecto a las fallas tecnológicas de la entidad
+	Aporta soluciones alternativas en lo que se refiere a sus saberes específicos.
+	Espera y recibe instrucciones sobre contingencias que se generen.
+	Se muestra dispuesto a cooperar con el fin de solucionar los inconvenientes.
+CASO
+	Respecto a las altas cargas de trabajo
+		Prefiero verificar nuevamente las opciones para aumentar la productividad y así cumplir eficientemente.
+	Cumplo eficientemente las tareas encomendadas.
+	Prefiero asumirlas con la colaboración de todo el equipo de trabajo.
+CASO
+En una oficina de una entidad del orden nacional, se ha instalado un sistema de turnos, con el fin de brindar un buen servicio a los ciudadanos. Por causa de una descarga eléctrica, se evidencia que el sistema de turnos no está funcionando bien; esto ocasiona el retraso en la atención de los ciudadanos.
+Juan que es funcionario de la entidad, toma la iniciativa de comunicar de forma verbal a todos los ciudadanos que están a la espera de atención, que hay problemas con el sistema de turnos, razón por la cual habrá demora en el servicio.
+Pedro al igual que los demás compañeros, deciden guardar la calma y seguir en sus labores, mientras que María decide llamar al grupo de informática para dar a conocer sobre el caso, pero al no tener respuesta, decide dirigirse personalmente a las oficinas de informática para gestionar una solución.
+		Teniendo en cuenta el caso anterior, el comportamiento de María hace referencia a un nivel:
+Asistencial.
+Técnico.
+Profesional.
+CASO
+Usted es el encargado de seleccionar 4 posibles candidatos a 4 vacantes que existen en la entidad. Hay una vacante para el nivel asistencial, una para el nivel técnico, una para el nivel profesional y otra para el nivel asesor.
+Uno de los retos que existen, es que usted no sabe en qué nivel educativo esta cada uno; esto con el fin de destacar cuales son las competencias de cada aspirante sin importar su nivel educativo.
+La pregunta que se les hace a todos los aspirantes es la siguiente: “Desde la posición como funcionario de la entidad, cuál sería su aporte para la lucha contra la corrupción al interior de la misma”
+		Sofía contesta que para este problema, se deben ajustar los procedimientos internos, estableciendo unas pautas y protocolos, que logren mitigar los casos de corrupción al interior de la entidad. Al finalizar a usted le informan que Sofía está aspirando para un nivel asistencial, teniendo en cuenta su nivel educativo. Ante esta situación usted:
+La contrata.
+No la contrata.
+La respuesta de Sofía no se ajusta a ninguna competencia.
+CASO
+	Ante los nuevos retos en su área laboral:
+	Prefiero afrontarlos en cooperación con los demás.
+		Los afronto con conocimiento, revisando permanentemente los avances en los procesos.
+	Me enfoco en superar los retos, atendiendo criterios de calidad y mejora continua.
+CASO
+	Cuando debo atender a un ciudadano con el cual he tenido malas experiencias pasadas:
+	Lo atiendo en el menor tiempo posible de forma eficiente.
+	Trato de captar adecuadamente sus necesidades para poder atenderlo mejor.
+	Trato de anticiparme a posibles problemas que pueda tener el ciudadano, para brindar soluciones adecuadas.
+CASO
+Se está desarrollando en la entidad un concurso llamado el gran Prix del conocimiento. Este concurso consiste en que cada funcionario debe estudiar a fondo el proceso que desarrolla y adicionalmente de forma general los demás procesos de la entidad.
+Una de las características del concurso, es que al final los puntajes no serán individuales, sino que se calculara un promedio por cada grupo de trabajo para establecer un ganador.
+Solo falta un compañero por presentar la prueba en línea, pero se conoce por muchos colegas, que el compañero no ha estudiado ni se ha preparado. Esto puede afectar el promedio del grupo.
+Juan le propone al compañero que le hace la prueba para que no afecte el promedio del grupo. Pedro le propone ayudarlo para hacer juntos la prueba. Lucia le propone explicarle los procesos de la entidad para que el compañero aprenda y presente la prueba.
+	Teniendo en cuenta el caso anterior, la propuesta de Lucia demuestra un comportamiento del nivel:
+	Profesional.
+	Técnico.
+	Asistencial.
+CASO
+	¿Con cuál de los siguientes grupos se siente mayormente identificado?
+	Animado, sociable, entusiasta, activista.
+	Adaptable, sumiso, reservado, paciente.
+	Aventurero, decidido, inventivo, positivo.
+CASO
+	¿Con cuál de los siguientes grupos se siente mayormente identificado?
+	Independiente, instigador, líder, productivo.
+	Encantador, inspirador, cordial, vivaz.
+	Diplomático, inofensivo, conciliador, escucha.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+RESPUESTAS
+	C. Estudia los cambios normativos anticipadamente y elabora un mecanismo que facilite los cambios a realizar sin que cause mayor traumatismo.
+	Explicación: Nótese que las tres respuestas aparentemente son correctas, porque demarcan buenas acciones e intenciones; sin embargo al tener en cuenta una de las competencias del nivel profesional, podemos demarcar que se trata de la competencia “Aporte técnico profesional”, por lo tanto la respuesta es la C, porque la persona tiene voluntad de aportar sus conocimientos profesionales, con el fin de mejorar un proceso, mientras que la respuesta A, demarca una intención al buen manejo de la información y la respuesta B, demarca adaptabilidad al cambio.
+		B. Le propone a su jefe inmediato y a sus compañeros, realizar sesiones de capacitación, con el objetivo de que todos aprendan rápidamente el uso del aplicativo.
+		Explicación: Las tres opciones de respuesta son aceptables y usted puede estar familiarizado con alguna de las opciones; sin embargo debe recordar que usted como profesional tiene ciertas competencias que debe enfatizar en sus respuestas; por lo tanto la respuesta correcta es la B, porque hace énfasis en la gestión de procedimientos que se refiere a proponer e introducir acciones para acelerar la mejora continua y la productividad, mientras que las opciones A y C, hacen énfasis a la experticia técnica y a la colaboración.
+		C. Profesional.
+		Se hace referencia a la competencia gestión de procedimientos y toma de decisiones.
+		B. Juan.
+		Este funcionario tiene más responsabilidad, teniendo en cuenta que al ser profesional no tuvo en cuenta la comunicación efectiva.
+		A. Aporte técnico profesional.
+		Decreto 815 de 2018 
+		C. Manejo de la información.
+		Evade temas que indagan sobre información confidencial. Decreto 815 de 2018 
+		B. Prefiere anticiparse a situaciones antes de que llegue.
+		Profesional - (Aporte técnico profesional) 
+		A. Prefiero dar solución ajustado a los lineamientos normativos y organizacionales.
+		Profesional - (Instrumentación de decisiones) 
+		C. Prefiere mantener una buena comunicación, estableciendo las afinidades y las diferencias con respeto.
+		Profesional - (Comunicación efectiva) 
+		A. Prefiero dar respuesta inmediata a sus requerimientos o solicitudes.
+		Profesional - (Comunicación efectiva)
+		C. Prefiero cumplir siempre con calidad y eficiencia.
+		Profesional - (Gestión de procedimientos)
+		C. Prefiero anticiparme a los conocimientos que puedan ser necesarios en el desarrollo de mi gestión.
+		Profesional - (Aporte técnico profesional) 
+		A. Aporta soluciones alternativas en lo que se refiere a sus saberes específicos.
+		Profesional - (Aporte técnico profesional)
+		A. Prefiero verificar nuevamente las opciones para aumentar la productividad y así cumplir eficientemente.
+		Profesional - (Gestión de procedimientos) 
+		C. Profesional.
+		Competencia: Gestión de procedimientos
+		Revisa procedimientos e instrumentos para mejorar tiempos y resultados y para anticipar soluciones a problemas
+		B. No la contrata.
+		Competencia: Gestión de procedimientos (Nivel profesional)
+		Revisa procedimientos e instrumentos para mejorar tiempos y resultados y para anticipar soluciones a problemas.
+		C. Me enfoco en superar los retos, atendiendo criterios de calidad y mejora continua.
+		Profesional - (Gestión de procedimientos) 
+		C. Trato de anticiparme a posibles problemas que pueda tener el ciudadano, para brindar soluciones adecuadas.
+		Profesional -  (Aporte técnico profesional) 
+		A. Profesional.
+		Aporte técnico profesional.
+		C. Aventurero, decidido, inventivo, positivo.
+		Profesionales
+		A. Independiente, instigador, líder, productivo.
+		Profesionales
+
