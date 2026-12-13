@@ -390,6 +390,136 @@ Resolvé cada pregunta eligiendo **una sola opción** (A, B o C). Si acertás, a
 <p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Un monolito bien organizado se construye, prueba y despliega con menos esfuerzo. Los microservicios agregan complejidad (comunicación entre servicios, despliegues múltiples) que solo se justifica cuando el sistema y el equipo crecen: empezar con ellos es "comprar problemas antes de tenerlos".</p>
 </div>
 
+<div class="quiz">
+<p class="quiz__pregunta"><strong>8.</strong> ¿En qué fase <strong>NO</strong> se escribe código, sino que se conversa y se anotan requisitos?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">A</span><span class="quiz__texto">Análisis</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">B</span><span class="quiz__texto">Desarrollo</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Cloud</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> En el <em>análisis</em> no se programa: se entiende el problema y <em>para quién</em> es. Es la fase más barata para equivocarse, porque un error detectado aquí cuesta minutos y en producción cuesta semanas.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>9.</strong> ¿Cuál es la <strong>regla de oro</strong> de la arquitectura en capas?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">Todas las capas pueden hablar con todas.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">Una capa solo habla con la de al lado.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">La interfaz escribe el SQL directamente.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Cada capa se comunica solo con su vecina: la <em>presentación</em> habla con la <em>lógica de negocio</em>, y esta con el <em>acceso a datos</em>. Por eso la interfaz nunca escribe SQL por su cuenta.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>10.</strong> En el patrón <strong>MVC</strong>, ¿qué hace el <strong>controlador</strong>?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">Es lo que se muestra en pantalla.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">Recibe la acción del usuario y coordina el modelo y la vista.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Guarda los datos en la base de datos.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> El <em>controlador</em> es el <em>mesero</em>: recibe la acción del usuario y coordina el <em>modelo</em> (los datos y sus reglas) con la <em>vista</em> (lo que se muestra).</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>11.</strong> ¿Qué ventaja ofrece <strong>GraphQL</strong> frente a <strong>REST</strong> según esta entrada?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">No necesita servidor.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">B</span><span class="quiz__texto">Reemplaza a la base de datos.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">C</span><span class="quiz__texto">El cliente pide exactamente los campos que necesita en una sola consulta.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Con <em>REST</em> suele llegarte el objeto completo; con <em>GraphQL</em> pides <em>solo los campos</em> que necesitas en una única consulta, evitando traer de más.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>12.</strong> ¿Para qué sirve <strong>git commit</strong>?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">A</span><span class="quiz__texto">Guardar un punto de control (una versión) en el historial del código.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">B</span><span class="quiz__texto">Publicar la aplicación en la nube.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Compilar y probar el proyecto automáticamente.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Un <em>commit</em> guarda una <em>versión</em> en el historial de Git. Publicar en la nube y construir/probar automáticamente son otras cosas (despliegue y CI/CD).</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>13.</strong> ¿Cuándo brillan las bases de datos <strong>relacionales (SQL)</strong>?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">A</span><span class="quiz__texto">Cuando los datos están bien estructurados y las relaciones importan.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">B</span><span class="quiz__texto">Cuando las formas de los datos cambian todo el tiempo.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Solo cuando hay pocos usuarios.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Lo relacional es como una <em>biblioteca con fichas indexadas</em>: brilla cuando la información está estructurada, las relaciones importan y la <em>consistencia</em> es prioridad.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>14.</strong> ¿Cuál es un ejemplo de base de datos <strong>NoSQL documental</strong>?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">PostgreSQL</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">MongoDB</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">SQL Server</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> <em>MongoDB</em> guarda <em>documentos</em> parecidos a JSON. PostgreSQL y SQL Server son relacionales (SQL). <em>Redis</em> también es NoSQL, pero de tipo <em>clave-valor</em>.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>15.</strong> ¿Qué tipo de prueba es la <strong>más rápida y barata</strong> y verifica una pieza pequeña (por ejemplo, una función)?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">A</span><span class="quiz__texto">La prueba unitaria.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">B</span><span class="quiz__texto">La prueba de extremo a extremo (E2E).</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">La prueba de integración.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> La <em>unitaria</em> mira una sola pieza, así que es rápida y barata. La de <em>integración</em> comprueba varias piezas juntas y la <em>E2E</em> simula al usuario real: muy realista, pero lenta.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>16.</strong> ¿Qué hace la <strong>Integración Continua (CI)</strong>?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">Diseña la interfaz de usuario automáticamente.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">Cada vez que alguien sube código, un robot construye y prueba el proyecto automáticamente.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Alquila servidores en la nube.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> La <em>CI</em> construye y prueba en cada subida a Git; la <em>CD</em> (entrega/despliegue continuo) es la que además <em>publica</em> la nueva versión sin pasos manuales.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>17.</strong> ¿Qué problema resuelve <strong>Docker</strong>?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">Que el código se escriba más rápido.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">Que la aplicación se comporte igual en cualquier entorno, evitando el "en mi máquina funcionaba".</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Que ya no haga falta una base de datos.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Docker empaqueta la app <em>con todo lo que necesita</em> (la fiambrera lista). No importa en qué "heladera" la pongas: se verá y comportará igual. Así el entorno deja de ser una excusa.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>18.</strong> ¿Qué modelo de servicio en la nube te da <strong>la plataforma lista</strong> para que tú solo subas tu aplicación?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">IaaS (Infraestructura como Servicio)</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">PaaS (Plataforma como Servicio)</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">SaaS (Software como Servicio)</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Con la pizza: <em>IaaS</em> te da los ingredientes y la masa (tú montas todo), <em>PaaS</em> te da la masa lista (tú solo subes tu app) y <em>SaaS</em> es que te la traigan a la mesa.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>19.</strong> Para publicar tu contenedor en cualquier nube, ¿qué <strong>dos</strong> piezas necesitas básicamente?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">Un editor de código y un repositorio Git.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">Un registro de imágenes y un servicio de ejecución (orquestador).</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Una máquina virtual y un antivirus.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Un <em>registro</em> (donde subes la imagen, como ECR o ACR) y un <em>servicio de ejecución</em> que la descarga y la mantiene corriendo (ECS, EKS, ACI, AKS…). Cambian los nombres, no el concepto.</p>
+</div>
+
+<div class="quiz">
+<p class="quiz__pregunta"><strong>20.</strong> Si el mapa de fases te resulta abrumador, ¿cuál es el <strong>hábito</strong> que recomienda esta entrada?</p>
+<div class="quiz__opciones">
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">A</span><span class="quiz__texto">Memorizar el orden de todas las herramientas.</span></button>
+<button type="button" class="quiz__opcion" data-correcta="true"><span class="quiz__letra">B</span><span class="quiz__texto">Preguntarse siempre "¿en qué fase estoy?".</span></button>
+<button type="button" class="quiz__opcion" data-correcta="false"><span class="quiz__letra">C</span><span class="quiz__texto">Estudiar cada herramienta por separado, sin conectarlas.</span></button>
+</div>
+<p class="quiz__justificacion" aria-live="polite" hidden><strong>¡Correcto!</strong> Las <em>herramientas cambian cada año; las fases no</em>. Preguntarte "¿en qué fase estoy?" convierte una lista larga de nombres en un conocimiento ordenado y duradero.</p>
+</div>
+
 ## Para seguir estudiando
 
 Con este mapa claro, el siguiente paso natural es profundizar por bloques. Las categorías de esta misma área te van a permitir ir en orden:
