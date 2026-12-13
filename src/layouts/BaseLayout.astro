@@ -32,16 +32,21 @@ const favicon =
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
     <link rel="icon" href={favicon} />
+    <meta name="theme-color" content="#ffffff" />
     <script is:inline>
       // Aplica el tema guardado (o el del sistema) antes del primer pintado.
       (function () {
+        var tema;
         try {
           var guardado = localStorage.getItem('alaska-tema');
           var prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.dataset.theme = guardado || (prefiereOscuro ? 'dark' : 'light');
+          tema = guardado || (prefiereOscuro ? 'dark' : 'light');
         } catch (error) {
-          document.documentElement.dataset.theme = 'light';
+          tema = 'light';
         }
+        document.documentElement.dataset.theme = tema;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', tema === 'dark' ? '#0c1016' : '#ffffff');
       })();
     </script>
   </head>
@@ -63,11 +68,13 @@ const favicon =
 
     <script>
       const raiz = document.documentElement;
+      const metaTema = document.querySelector('meta[name="theme-color"]');
 
       // Alternar tema claro / oscuro.
       document.querySelector('.boton-tema')?.addEventListener('click', () => {
         const nuevo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
         raiz.dataset.theme = nuevo;
+        metaTema?.setAttribute('content', nuevo === 'dark' ? '#0c1016' : '#ffffff');
         try {
           localStorage.setItem('alaska-tema', nuevo);
         } catch (error) {
@@ -80,12 +87,33 @@ const favicon =
       const sidebar = document.querySelector('.sidebar');
       const overlay = document.querySelector('.overlay');
       const botonCerrar = document.querySelector('.sidebar__cerrar');
+      const movil = window.matchMedia('(max-width: 900px)');
+
+      // En móvil, el panel cerrado sale del orden de tabulación y de la
+      // accesibilidad (inert); en escritorio el índice siempre está disponible.
+      function sincronizarPanel() {
+        if (!sidebar) return;
+        const cerrado = sidebar.getAttribute('data-abierto') !== 'true';
+        if (movil.matches && cerrado) sidebar.setAttribute('inert', '');
+        else sidebar.removeAttribute('inert');
+      }
 
       function abrirMenu(abrir: boolean) {
         if (!sidebar || !botonMenu) return;
+        const enfocadoDentro = sidebar.contains(document.activeElement);
         sidebar.setAttribute('data-abierto', String(abrir));
         botonMenu.setAttribute('aria-expanded', String(abrir));
         document.body.classList.toggle('menu-abierto', abrir);
+        sincronizarPanel();
+
+        if (!movil.matches) return;
+        // Foco: entra al panel al abrir; vuelve al botón al cerrar.
+        if (abrir) {
+          const destino = botonCerrar ?? sidebar.querySelector<HTMLElement>('a, button');
+          destino?.focus();
+        } else if (enfocadoDentro) {
+          botonMenu.focus();
+        }
       }
 
       botonMenu?.addEventListener('click', () => {
@@ -96,6 +124,14 @@ const favicon =
       document.addEventListener('keydown', (evento) => {
         if (evento.key === 'Escape') abrirMenu(false);
       });
+
+      // Al cambiar de tamaño, ajusta el estado del panel.
+      const alCambiarVista = () => {
+        if (!movil.matches) abrirMenu(false);
+        sincronizarPanel();
+      };
+      movil.addEventListener('change', alCambiarVista);
+      sincronizarPanel();
 
       // Barra de progreso, sombra de cabecera y botón "volver arriba".
       const header = document.querySelector('.sitio-header');

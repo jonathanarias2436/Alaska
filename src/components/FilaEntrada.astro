@@ -16,7 +16,7 @@ const minutos = minutosDeLectura(entrada.body ?? '');
   <p class="fila-entrada__desc">{entrada.data.descripcion}</p>
   <div class="meta">
     {mostrarArea && <span class="chip chip--acento">{area.nombre}</span>}
-    <span class="chip chip--nivel">{entrada.data.nivel}</span>
+    <span class="chip chip--nivel">Nivel {entrada.data.nivel}</span>
     <span>{formatearFecha(entrada.data.fecha)}</span>
     <span aria-hidden="true">·</span>
     <span>{minutos} min de lectura</span>
