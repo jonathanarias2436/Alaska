@@ -18,6 +18,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# insumos locales (material de estudio, no versionar)
+insumos-local/
+
 # editors / os
 .DS_Store
 .vscode/
