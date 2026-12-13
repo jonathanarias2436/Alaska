@@ -310,4 +310,17 @@ const siguiente = indice >= 0 && indice < delArea.length - 1 ? delArea[indice + 
 
     actualizarEstado();
   }
+
+  // Diagramas Mermaid: se renderizan en el navegador desde bloques ```mermaid.
+  // La librería se carga solo si la entrada tiene diagramas.
+  {
+    const diagramas = Array.from(document.querySelectorAll<HTMLElement>('pre.mermaid'));
+    if (diagramas.length > 0) {
+      const tema = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'default';
+      import('mermaid').then(({ default: mermaid }) => {
+        mermaid.initialize({ startOnLoad: false, theme: tema });
+        mermaid.run({ nodes: diagramas });
+      });
+    }
+  }
 </script>

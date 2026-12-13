@@ -41,34 +41,24 @@ La regla es simple: **se piden recursos con direcciones claras, y se manipulan c
 
 Así viaja la información en cualquier API REST:
 
-```text
-        CLIENTE                              SERVIDOR (API REST)
-  (navegador, app, Postman)
-  ┌──────────────────┐   petición HTTP     ┌──────────────────┐
-  │  GET /v1/libros  │ ──────────────────▶ │  procesa la      │
-  │                  │                     │  petición        │
-  │                  │ ◀────────────────── │                  │
-  └──────────────────┘   respuesta JSON    └────────┬─────────┘
-                                                    │ consulta
-                                           ┌────────▼─────────┐
-                                           │   Base de datos  │
-                                           └──────────────────┘
+```mermaid
+flowchart LR
+  C["Cliente<br/>(navegador, app, Postman)"] -->|"petición HTTP: GET /v1/libros"| S["Servidor (API REST)<br/>procesa la petición"]
+  S -->|"respuesta JSON"| C
+  S -->|consulta| DB[("Base de datos")]
 ```
 
 ## Los métodos HTTP (los "verbos")
 
 Existen varios métodos, pero de arranque te alcanza con **cinco**. Cada uno hace una operación sobre un recurso:
 
-```text
-  La URL dice QUÉ cosa;  el método dice QUÉ hacer con ella.
-
-        Recurso:  /v1/libros
-                        │
-     ┌──────────────────┼──────────────────┬───────────────┐
-     ▼                  ▼                  ▼               ▼
-    GET               POST                PUT           DELETE
-   leer              crear           reemplazar         borrar
-  (la lista)       (uno nuevo)     (uno existente)  (uno existente)
+```mermaid
+flowchart TD
+  R["Recurso: /v1/libros"]
+  R --> G["GET — leer (la lista)"]
+  R --> P["POST — crear (uno nuevo)"]
+  R --> PU["PUT — reemplazar (uno existente)"]
+  R --> D["DELETE — borrar (uno existente)"]
 ```
 
 | Método | Qué hace | Ejemplo | ¿Idempotente? |
@@ -181,14 +171,16 @@ Location: /v1/libros/42
 
 Compara la petición con la respuesta: son **la misma anatomía**, una de ida y otra de vuelta.
 
-```text
-  PETICIÓN (lo que envías)          RESPUESTA (lo que recibes)
-  ┌───────────────────────┐         ┌───────────────────────┐
-  │ 1. Método             │         │ 1. Línea de estado     │
-  │ 2. URL                │         │    (HTTP 201 Created)  │
-  │ 3. Headers            │         │ 2. Headers             │
-  │ 4. Body (si aplica)   │         │ 3. Body (en JSON)      │
-  └───────────────────────┘         └───────────────────────┘
+```mermaid
+flowchart LR
+  subgraph PET["Petición (lo que envías)"]
+    direction TB
+    A1["1. Método"] --> A2["2. URL"] --> A3["3. Headers"] --> A4["4. Body (si aplica)"]
+  end
+  subgraph RES["Respuesta (lo que recibes)"]
+    direction TB
+    B1["1. Línea de estado<br/>(HTTP 201 Created)"] --> B2["2. Headers"] --> B3["3. Body (en JSON)"]
+  end
 ```
 
 > **Idea clave:** la **primera línea** de la respuesta te dice, de un vistazo, **si salió bien o mal**. Aprender a leer los códigos de estado es la mitad del trabajo con APIs.
@@ -205,11 +197,12 @@ El **código de estado** es un número de **3 cifras** en la respuesta. Su **pri
 | **4xx** | Error **del cliente** | "Tú te equivocaste" |
 | **5xx** | Error **del servidor** | "El servidor falló" |
 
-```text
-   2xx  ──▶  éxito            "salió bien"
-   3xx  ──▶  redirección      "está en otro lado"
-   4xx  ──▶  error del CLIENTE   "tú te equivocaste"
-   5xx  ──▶  error del SERVIDOR  "falló el otro lado"
+```mermaid
+flowchart LR
+  F2["2xx"] --> M2["éxito — «salió bien»"]
+  F3["3xx"] --> M3["redirección — «está en otro lado»"]
+  F4["4xx"] --> M4["error del CLIENTE — «tú te equivocaste»"]
+  F5["5xx"] --> M5["error del SERVIDOR — «falló el otro lado»"]
 ```
 
 **Truco para recordar:** si empieza con **4**, el error es **tuyo** (enviaste algo mal); si empieza con **5**, el error es **del servidor** (no es tu culpa).

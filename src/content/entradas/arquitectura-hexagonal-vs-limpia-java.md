@@ -31,17 +31,16 @@ El **acoplamiento** es el culpable: las **reglas de negocio** (lo importante, lo
 
 Así se ve el problema cuando **todo está mezclado**:
 
-```text
-Sin separación: cada pieza conoce a todas las demás
-
-  HTTP ──▶ ┌───────────────────────────────────────┐
-           │  Controlador                          │
-           │   • valida datos                      │
-           │   • reglas de negocio  ← lo importante│
-           │   • habla con JPA/MySQL ← lo cambiante│
-           └───────────────────────────────────────┘
-      Cambiar la base de datos obliga a tocar la regla de negocio.
+```mermaid
+flowchart LR
+  HTTP(["HTTP"]) --> C["Controlador"]
+  C --> V["valida datos"]
+  C --> R["reglas de negocio<br/>← lo importante"]
+  C --> J["habla con JPA / MySQL<br/>← lo cambiante"]
+  J --> DB[("Base de datos MySQL")]
 ```
+
+Sin separación: cada pieza conoce a todas las demás. Cambiar la base de datos obliga a tocar la regla de negocio.
 
 **Analogía:** piensa en una **computadora**. El "cerebro" (CPU, lógica) está separado de los **periféricos** (monitor, teclado, disco). Si mañana cambias el monitor, **no tocas el cerebro**: solo enchufas otro periférico. La arquitectura hexagonal y la limpia hacen eso mismo: separan tu **lógica de negocio** (el cerebro) de la **tecnología** (los periféricos).
 
@@ -53,23 +52,21 @@ La propuso **Alistair Cockburn**. Su nombre "hexagonal" es solo una figura: el h
 
 La idea se apoya en dos piezas: **puertos** y **adaptadores**.
 
-```text
-              MUNDO EXTERIOR                     NÚCLEO (reglas de negocio)
-                                puerto de
-        ┌───────────────┐       ENTRADA     ┌──────────────────────────┐
-        │  Adaptador    │ ────────────────▶ │                          │
-        │  de ENTRADA   │                   │   Dominio (entidades)    │
-        │  REST / Test  │                   │          +               │
-        └───────────────┘                   │   Casos de uso           │
-                                            │                          │
-        ┌───────────────┐       puerto de   │                          │
-        │  Adaptador    │ ◀──────────────── │                          │
-        │  de SALIDA    │       SALIDA      └──────────────────────────┘
-        │  JPA / Mongo  │
-        └───────────────┘
-     Las flechas muestran quién conoce a quién: la infraestructura
-     conoce al núcleo; el núcleo NO conoce a la infraestructura.
+```mermaid
+flowchart LR
+  subgraph EXT["Mundo exterior"]
+    direction TB
+    AE["Adaptador de ENTRADA<br/>REST / Test"]
+    AS["Adaptador de SALIDA<br/>JPA / Mongo"]
+  end
+  subgraph CORE["Núcleo (reglas de negocio)"]
+    D["Dominio (entidades)<br/>+<br/>Casos de uso"]
+  end
+  AE -->|puerto de entrada| CORE
+  CORE -->|puerto de salida| AS
 ```
+
+Las flechas muestran quién conoce a quién: la infraestructura conoce al núcleo; el núcleo NO conoce a la infraestructura.
 
 ### Los puertos
 
@@ -103,23 +100,18 @@ La popularizó **Robert C. Martin** ("Uncle Bob"). Comparte el objetivo, pero lo
 
 Vistas como capas, se ven así (el centro es lo más estable):
 
-```text
-            ┌───────────────────────────────────────────────┐
-            │  Frameworks y controladores (Spring, JPA, BD) │
-            │   ┌───────────────────────────────────────┐   │
-            │   │  Adaptadores de interfaz              │   │
-            │   │   (controladores, repositorios)       │   │
-            │   │    ┌───────────────────────────┐      │   │
-            │   │    │     Casos de uso          │      │   │
-            │   │    │      ┌───────────────┐    │      │   │
-            │   │    │      │  Entidades    │    │      │   │
-            │   │    │      │   (dominio)   │    │      │   │
-            │   │    │      └───────────────┘    │      │   │
-            │   │    └───────────────────────────┘      │   │
-            │   └───────────────────────────────────────┘   │
-            └───────────────────────────────────────────────┘
-                Las dependencias apuntan SIEMPRE hacia el centro.
+```mermaid
+flowchart TD
+  subgraph F["Frameworks y controladores (Spring, JPA, BD)"]
+    subgraph A["Adaptadores de interfaz (controladores, repositorios)"]
+      subgraph U["Casos de uso"]
+        E["Entidades (dominio)"]
+      end
+    end
+  end
 ```
+
+Las dependencias apuntan SIEMPRE hacia el centro.
 
 La regla que lo sostiene todo se llama **regla de dependencia**:
 
@@ -131,21 +123,13 @@ La regla que lo sostiene todo se llama **regla de dependencia**:
 
 Hexagonal y limpia **no compiten**: son **dos formas de contar el mismo principio**. De hecho, puedes ver la hexagonal como:
 
-```
- ┌─────────────────────────────────────────────┐
- │  Infraestructura (adaptadores)              │
- │  Controlador REST   Repositorio JPA   Email │
- └───────────┬───────────────────▲─────────────┘
-             │ implementa        │ implementa
- ┌───────────▼───────────────────┴─────────────┐
- │  Aplicación (casos de uso + puertos)        │
- │  CrearLibroCasoDeUso    RepositorioLibros   │
- └───────────────────┬─────────────────────────┘
-                     │ usa
- ┌───────────────────▼─────────────────────────┐
- │  Dominio (entidades y reglas de negocio)    │
- │  Libro                                      │
- └─────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+  I["Infraestructura (adaptadores)<br/>Controlador REST · Repositorio JPA · Email"]
+  A["Aplicación (casos de uso + puertos)<br/>CrearLibroCasoDeUso · RepositorioLibros"]
+  D["Dominio (entidades y reglas de negocio)<br/>Libro"]
+  I -->|implementa| A
+  A -->|usa| D
 ```
 
 | Aspecto | Hexagonal | Limpia |
@@ -163,20 +147,12 @@ Vamos a construir un caso muy simple: **crear un libro**. Lo haremos con las reg
 
 Antes del código, ubica el **recorrido de una petición**:
 
-```text
-  HTTP POST /libros
-        │
-        ▼
- ┌────────────────┐  llama  ┌──────────────────┐  usa   ┌──────────────────┐
- │  Controlador   │────────▶│   Caso de uso    │───────▶│  Puerto de       │
- │  (adaptador    │         │  CrearLibro...   │        │  salida          │
- │   de entrada)  │         └──────────────────┘        │ RepositorioLibros│
- └────────────────┘                                     └────────┬─────────┘
-                                                                 │ implementa
-                                                        ┌────────▼─────────┐
-                                                        │ Adaptador (JPA   │
-                                                        │ o en memoria)    │
-                                                        └──────────────────┘
+```mermaid
+flowchart LR
+  P(["HTTP POST /libros"]) --> C["Controlador<br/>(adaptador de entrada)"]
+  C -->|llama| U["Caso de uso<br/>CrearLibro"]
+  U -->|usa| PO["Puerto de salida<br/>RepositorioLibros"]
+  AD["Adaptador<br/>(JPA o en memoria)"] -->|implementa| PO
 ```
 
 ### 1. El dominio (el centro)
@@ -399,21 +375,21 @@ Como el núcleo depende de **interfaces**, el cambio sigue casi siempre estos pa
 
 Fíjate que **solo cambia el adaptador**, nunca el núcleo:
 
-```text
-            ANTES                          DESPUÉS
-        ┌────────────┐                 ┌────────────┐
-        │ Caso de uso│                 │ Caso de uso│   ← no cambia
-        └──────┬─────┘                 └──────┬─────┘
-               │ usa                          │ usa
-        ┌──────▼──────────┐            ┌──────▼──────────┐
-        │ Puerto          │            │ Puerto          │   ← no cambia
-        │ RepositorioLibros│           │ RepositorioLibros│
-        └──────▲──────────┘            └──────▲──────────┘
-               │ implementa                   │ implementa
-        ┌──────┴──────────┐            ┌──────┴──────────┐
-        │ RepositorioJpa  │            │ RepositorioMongo│   ← único cambio
-        └─────────────────┘            └─────────────────┘
+```mermaid
+flowchart LR
+  subgraph ANTES
+    direction LR
+    U1["Caso de uso"] -->|usa| P1["Puerto RepositorioLibros"]
+    R1["RepositorioJpa"] -->|implementa| P1
+  end
+  subgraph DESPUES["DESPUÉS"]
+    direction LR
+    U2["Caso de uso"] -->|usa| P2["Puerto RepositorioLibros"]
+    R2["RepositorioMongo"] -->|implementa| P2
+  end
 ```
+
+El caso de uso y el puerto no cambian; el único cambio es el adaptador.
 
 ### Ejemplo: cambiar la base de datos
 

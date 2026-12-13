@@ -34,14 +34,20 @@ La idea central de esta entrada: la concurrencia y el paralelismo existen en **t
 
 **Analogía:** un **cocinero** atendiendo tres sartenes. Corta la cebolla, mientras se dora le da vuelta a la carne, y así. Es **concurrencia**: parece que hace todo a la vez, pero en realidad **alterna**. Ahora pon **tres cocineros**: cada uno cuida una sartén **en el mismo instante**. Eso es **paralelismo**.
 
-```text
-CONCURRENCIA (1 núcleo, alternando)        PARALELISMO (2 núcleos, a la vez)
-tiempo ──▶                                 tiempo ──▶
-núcleo: [A][B][A][C][B][A]...              núcleo 1: [AAAAAAAA...]
-                                           núcleo 2: [BBBBBBBB...]
-Una tarea a la vez, pero varias "en vuelo".  Dos tareas avanzando de verdad
-                                            en el mismo instante.
+```mermaid
+flowchart TB
+  subgraph CONC["Concurrencia — 1 núcleo, alternando"]
+    direction LR
+    A1["A"] --> B1["B"] --> A2["A"] --> C1["C"] --> B2["B"] --> A3["A"]
+  end
+  subgraph PAR["Paralelismo — 2 núcleos, a la vez"]
+    direction LR
+    N1["Núcleo 1: A A A A …"]
+    N2["Núcleo 2: B B B B …"]
+  end
 ```
+
+En concurrencia hay una tarea a la vez, pero varias "en vuelo". En paralelismo, dos tareas avanzan de verdad en el mismo instante.
 
 > **Idea clave:** la concurrencia es **estructura** (cómo organizo mi código para manejar varias tareas); el paralelismo es **velocidad** (cuántas cosas corren a la vez de verdad). Puedes tener concurrencia **sin** paralelismo (un solo núcleo), pero el paralelismo **siempre** implica concurrencia.
 
@@ -57,17 +63,20 @@ Tu computador tiene **menos núcleos** que tareas queriendo ejecutarse. El **sis
 
 **Analogía:** el **programa** es la receta; el **proceso** es la cocina (con sus utensilios, aislada); los **hilos** son los cocineros **dentro de esa misma cocina**, compartiendo los mismos ingredientes.
 
-```text
-PROCESO (memoria propia y aislada)
-┌────────────────────────────────────────────┐
-│  Memoria compartida: variables, objetos…   │
-│                                            │
-│  Hilo 1         Hilo 2         Hilo 3      │
-│  (su pila)      (su pila)      (su pila)   │
-└────────────────────────────────────────────┘
-  Los hilos comparten la memoria → coordinarse cuesta.
-  Otro proceso NO puede tocar esta memoria sin ayuda del SO.
+```mermaid
+flowchart TB
+  subgraph P["Proceso — memoria propia y aislada"]
+    M["Memoria compartida: variables, objetos…"]
+    H1["Hilo 1 (su pila)"]
+    H2["Hilo 2 (su pila)"]
+    H3["Hilo 3 (su pila)"]
+    M --- H1
+    M --- H2
+    M --- H3
+  end
 ```
+
+Los hilos comparten la memoria → coordinarse cuesta. Otro proceso NO puede tocar esta memoria sin ayuda del SO.
 
 > **Idea clave:** la gran diferencia es **qué comparten**. Cambiar de **proceso** es caro y seguro (memoria aislada); cambiar de **hilo** es barato y riesgoso (memoria compartida). Casi todos los problemas de concurrencia nacen de esa memoria compartida.
 
@@ -78,13 +87,12 @@ El SO tiene un **planificador** (scheduler). Como hay más hilos que núcleos, r
 - **Cambio de contexto:** guardar el estado de un hilo (sus registros, su posición) y cargar el del siguiente. Es rápido, pero **no es gratis**: si cambias demasiado, gastas tiempo cambiando en vez de trabajando.
 - **Preemptivo:** el SO puede **quitarle** el turno a un hilo sin su permiso. Así ningún hilo "se cuelga" con la máquina.
 
-```text
-      Planificador repartiendo el tiempo de un núcleo
-tiempo ──▶
-[A─A─A][B─B][A─A][C─C─C][B─B]...
-   ↑      ↑     ↑
-  cambio de contexto: guardar estado de A, cargar estado de B
+```mermaid
+flowchart LR
+  A["Turno de A"] -->|cambio de contexto| B["Turno de B"] -->|cambio de contexto| A2["Turno de A"] -->|cambio de contexto| C["Turno de C"] -->|cambio de contexto| B2["Turno de B"]
 ```
+
+El planificador va repartiendo el tiempo de un núcleo en turnos. En cada cambio de contexto guarda el estado del hilo que sale y carga el del que entra.
 
 Los hilos pasan por **estados**: *nuevo → listo → en ejecución → (en espera si bloquea) → terminado*. Cuando un hilo espera algo lento (leer disco, red), el SO lo pone **en espera** y **no le da CPU** mientras espera: eso es lo que hace que la máquina siga siendo usable.
 
@@ -100,16 +108,22 @@ El SO reparte el tiempo, pero el **trabajo de verdad** ocurre en el **procesador
 
 La memoria es **jerárquica** y esto explica muchos problemas:
 
-```text
-┌───────────────────────────── CPU ─────────────────────────────┐
-│  Núcleo 1               Núcleo 2                              │
-│  ┌────────┐             ┌────────┐                            │
-│  │ L1/L2  │             │ L1/L2  │  ← cachés muy rápidas       │
-│  └────────┘             └────────┘     y privadas por núcleo  │
-│       └──────── L3 (compartida) ───────┘                      │
-└───────────────────────────┬───────────────────────────────────┘
-                            │
-                     Memoria principal (RAM)
+```mermaid
+flowchart TB
+  subgraph CPU["CPU"]
+    direction LR
+    subgraph N1["Núcleo 1"]
+      L1["L1 / L2 — caché rápida y privada"]
+    end
+    subgraph N2["Núcleo 2"]
+      L1b["L1 / L2 — caché rápida y privada"]
+    end
+    L3["L3 — caché compartida"]
+    L1 --- L3
+    L1b --- L3
+  end
+  RAM[("Memoria principal (RAM)")]
+  L3 --- RAM
 ```
 
 - Las **cachés** (L1, L2, L3) guardan copias de datos para no ir a la RAM, que es lenta a su lado.
@@ -136,16 +150,20 @@ Aquí es donde tu **código** toca todo lo anterior.
 
 Casi todo depende de **qué hace el hilo mientras espera**:
 
-```text
-BLOQUEANTE (hilo por petición)
-Hilo 1: [trabajo][esperando a la base de datos.....][respuesta]
-Hilo 2: [trabajo][esperando a la base de datos.....][respuesta]
-→ cada petición OCUPA un hilo MIENTRAS espera
-
-NO BLOQUEANTE (un hilo, bucle de eventos)
-Hilo: [trabajo1][trabajo2][respuesta1][trabajo3][respuesta2]...
-→ un hilo atiende muchas tareas mientras las demás esperan
+```mermaid
+flowchart TB
+  subgraph BLOCK["Bloqueante — hilo por petición"]
+    direction LR
+    B1["Hilo 1: trabajo"] --> W1["esperando a la base de datos…"] --> R1["respuesta"]
+    B2["Hilo 2: trabajo"] --> W2["esperando a la base de datos…"] --> R2["respuesta"]
+  end
+  subgraph NONBLOCK["No bloqueante — un hilo, bucle de eventos"]
+    direction LR
+    N1["trabajo 1"] --> N2["trabajo 2"] --> N3["respuesta 1"] --> N4["trabajo 3"] --> N5["respuesta 2"]
+  end
 ```
+
+En el modo bloqueante, cada petición **ocupa un hilo mientras espera**. En el no bloqueante, un solo hilo atiende muchas tareas mientras las demás esperan.
 
 Y por eso conviene distinguir dos tipos de tarea:
 
@@ -200,13 +218,17 @@ La programación reactiva moderna se apoya en un contrato llamado **Reactive Str
 
 - **Condición de carrera (race condition):** dos hilos tocan el mismo dato y el resultado depende del **orden** en que lo hagan. El error clásico: sumar a un contador.
 
-```text
-contador = 0 ;  dos hilos suman 1 a la vez
-
-Hilo A: lee 0 ─────────────▶ escribe 1
-Hilo B:      lee 0 ─────────────▶ escribe 1
-
-Esperado: 2   ·   Real: 1   ← se "perdió" una suma
+```mermaid
+sequenceDiagram
+  participant A as Hilo A
+  participant C as contador (compartido)
+  participant B as Hilo B
+  Note over A,B: contador = 0 · dos hilos suman 1 a la vez
+  A->>C: lee 0
+  B->>C: lee 0
+  A->>C: escribe 1
+  B->>C: escribe 1
+  Note over B,C: Esperado: 2 · Real: 1 (se "perdió" una suma)
 ```
 
 - **Sección crítica:** el trozo de código que **no** puede ejecutarse a la vez. Se protege con **mutex/locks** (o semáforos).

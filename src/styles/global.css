@@ -644,6 +644,35 @@ body.menu-abierto .overlay {
   font-family: var(--fuente-mono);
 }
 
+/* Diagramas Mermaid: se renderizan en el navegador dentro de un <pre>.
+   Se neutraliza el estilo de bloque de código (etiqueta y fondo oscuro). */
+.prosa pre.mermaid {
+  background: var(--fondo-alt) !important;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  overflow-x: auto;
+  box-shadow: none;
+}
+
+.prosa pre.mermaid::before {
+  content: none;
+}
+
+.prosa pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Mientras Mermaid no lo ha procesado, se muestra el texto fuente discreto. */
+.prosa pre.mermaid:not([data-processed]) {
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+  text-align: left;
+  white-space: pre-wrap;
+}
+
 .prosa blockquote {
   position: relative;
   margin: 1.6rem 0;
